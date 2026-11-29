@@ -74,7 +74,7 @@ jobs:
           text = ' '.join(page.main_text)
           assert 'Agent Loop' in text and 'composer require --dev voku/agent-loop' in text
           assert 'https://github.com/voku/agent-loop/blob/main/docs/quick-start.md' in page.main_links
-          assert 'https://github.com/voku/agent-loop/releases/latest' in page.main_links
+          assert 'https://github.com/voku/agent-loop/blob/main/CHANGELOG.md' in page.main_links
           assert 'https://github.com/voku/agent-loop' in page.main_links
           assert page.canonical == ['https://voku.github.io/agent_loop_demo/']
           assert page.meta['og:url'] == page.canonical[0]

@@ -102,24 +102,26 @@ Keep useful lessons ──► deterministic checks ──► faster, cheaper fut
 4. **Evidence beats confidence.** A model saying "done" is not evidence. `agent-loop` checks recorded command runs, exit codes, and git diffs before allowing a task to finish.
 5. **Useful experience improves later work without inventing it.** Real findings can become precedent and, after review, durable rules. Runs with nothing reusable stay quiet instead of padding history with synthetic observations.
 6. **Deterministic checks reduce tokens over time.** Approved learnings are translated into PHPStan rules, linters, and tests. Mechanical checks run for free, keeping prompt tokens low and quality reproducible.
-7. **Engineering judgment stays engineering judgment.** Humans approve contracts, scope expansions, policy waivers, and durable rules. The kernel enforces the boundaries; the agent does the coding; you remain in control.
+7. **Engineering judgment stays engineering judgment.** Humans approve Contracts, policy waivers and durable rules. Only eligible, explicitly opted-in focused test scope additions can carry an existing approval. The kernel enforces the boundaries; the agent does the coding; you remain in control.
 
 ---
 
-## Verified Release Highlights (2 November 2026)
+## Verified Release Highlights (29 November 2026)
 
-The landing page is a dated overview of released functionality, **not** a second lifecycle specification. The executable contracts live in [`voku/agent-loop`](https://github.com/voku/agent-loop) and its [changelog](https://github.com/voku/agent-loop/blob/0.20.80/CHANGELOG.md).
+This is a dated snapshot of released core functionality, not a second lifecycle specification. See the [0.21.3 tagged changelog](https://github.com/voku/agent-loop/blob/0.21.3/CHANGELOG.md) for the source and the [current changelog](https://github.com/voku/agent-loop/blob/main/CHANGELOG.md) for later changes.
 
 | Tagged version | Verified change | Important boundary |
 | --- | --- | --- |
-| `0.20.80` | Source-linked ITP context through PHPStan Agent Format | Advisory metadata; no runtime behavior change |
-| `0.20.79` | Rejects caller-controlled `standing:` pseudo-actors at owner boundaries | Does not provide standing approvals |
-| `0.20.78` | Configured-language CLI presentations of Contract approval and revision decisions | Explains available choices without making the decision |
-| `0.20.76–0.20.77` | Optional [Evidence Lab](https://github.com/voku/agent-loop/blob/main/docs/testing/evidence-lab.md) with disposable PHPUnit probes | No new mandatory CI stage; probes are not automatically regression tests |
+| `0.20.112–0.21.2` | Human rejection stops autonomous re-planning; a rejected Contract can be explicitly retired | Re-planning needs a named human decision for the rejected revision and new approval |
+| `0.20.112–0.21.3` | Opt-in focused test scope additions can carry existing approval | Only committed globs and eligible Run lifecycles qualify; no general scope delegation |
+| `0.20.113–0.21.3` | Verify and finish can reuse matching validation evidence | Unknown or changed identity falls back to execution; reused evidence is not a fresh test run |
+| `0.21.3` | Completed Runs remain frozen at their recorded closure | An amendment requires a new approved Contract revision and Run |
+| `0.21.2` | Claude SessionStart and SubagentStart context consumption verified for 2.1.287 | Other versions remain degraded; runtime enforcement is not claimed |
+| `0.21.3` | Complete installed-Composer first-task walkthrough | The documented consumer observation used 0.20.112; follow the actual next action |
 
-**Evidence is not interchangeable:** a temporary probe answers a question, a maintained regression test guards an approved invariant, and Run/Session evidence records the exact candidate and observation. Successful CI is useful evidence, but it is not a substitute for checking the relevant contract and review.
+The [first governed task guide](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md) documents the observed `EMAIL-1` run in a clean consumer checkout. The earlier [2 November snapshot](https://github.com/voku/agent-loop/blob/0.20.80/CHANGELOG.md) remains historical evidence.
 
-The previous site snapshot pinned `0.20.40` and specific Runner/UI consumer matrices. Those were historical proofs, not evidence that later tagged graphs have identical consumer validation; this page no longer presents them as current.
+**Evidence is not interchangeable:** reused validation, executed validation, disposable probes, maintained regression tests and independent reviews have different meanings. No cross-version Runner/UI compatibility or universal runtime or token savings are implied by this core release snapshot.
 
 ---
 
@@ -129,7 +131,7 @@ To maintain architectural integrity, `agent-loop` explicitly avoids doing things
 
 * **It does not call LLM APIs by itself.** Your coding host (Claude Code, Cursor, Copilot, Codex, etc.) handles model calls. `agent-loop` provides the workflow harness and guardrails.
 * **It does not auto-commit or push without approval.** Git commits and pushes remain under human control or explicit host delegation.
-* **It does not invent human approval.** Scope changes, policy waivers, and durable guidance promotions require an explicit human decision.
+* **It does not invent human approval.** Policy waivers, durable guidance promotions and ordinary scope changes require explicit human authority. Eligible focused test additions may carry an existing approval under the committed project policy.
 * **It does not replace project-native tools.** It does not reinvent PHPUnit, Pest, PHPStan, or PHP-CS-Fixer; it invokes them and checks their exit codes and evidence.
 * **It does not create a prompt landfill.** It rejects the `MEMORY.md` pattern where unverified notes pile up unchecked.
 * **It is not vendor-locked.** It projects assets for Codex, Claude Code, OpenCode, Copilot, Gemini CLI, Antigravity, and Cursor. Cursor auto-detection and live runtime enforcement remain unverified; use explicit host selection.
@@ -222,11 +224,12 @@ Start the tutorial path used by the marketing page:
 
 ```bash
 vendor/bin/agent-loop init scaffold --demo --agent=codex
-vendor/bin/agent-loop init doctor
+vendor/bin/agent-loop init host-status --agent=codex --format=json
+# Follow the reported setup actions, commit the scaffold, and start a fresh host session.
 vendor/bin/agent-loop enter DEMO-1 --format=json
 ```
 
-Replace `codex` with the coding host you actually use. Then follow the returned
+Replace `codex` with the coding host you actually use. Asset projection does not prove runtime consumption. Then follow the returned
 `next_action_kind` and `next_action`; do not insert a separate phase checklist.
 The executable tutorial source of truth is
 [`voku/agent-loop/docs/quick-start.md`](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md).
