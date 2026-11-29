@@ -27,6 +27,7 @@ import { AgentLoopMark } from "./AgentLoopLogo";
 import { DeepDiveChapters } from "./DeepDiveChapters";
 import { ObservedRunSection } from "./ObservedRunSection";
 import { ToolchainSection } from "./ToolchainSection";
+import { DocsSection } from "./DocsSection";
 
 export function PromoOverviewPage() {
   const [activeTab, setActiveTab] = useState<"overview" | "deepdive">("overview");
@@ -127,7 +128,7 @@ export function PromoOverviewPage() {
                 <span>agent-loop</span>
               </span>
               <span className="text-[11px] text-slate-500 font-medium hidden md:block">
-                Governed Local Workflows for Coding Agents
+                Deterministic Workflows for Coding Agents
               </span>
             </div>
           </a>
@@ -228,7 +229,7 @@ export function PromoOverviewPage() {
                 </span>
               </h1>
               <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed font-normal">
-                A local-first PHP workflow around the coding agent you already use: durable task intent, bounded context, explicit evidence, and learning only when the evidence says there is something worth keeping.
+                A deterministic, local-first PHP workflow around the coding agent you already use: durable task intent, bounded context, explicit evidence, and learning only when the evidence says there is something worth keeping.
               </p>
             </div>
 
@@ -250,6 +251,9 @@ export function PromoOverviewPage() {
                 </span>
                 <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
                   local-first
+                </span>
+                <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
+                  deterministic
                 </span>
                 <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
                   provider-independent
@@ -797,6 +801,8 @@ export function PromoOverviewPage() {
         </section>
 
         <ObservedRunSection />
+
+        <DocsSection />
 
         <ToolchainSection />
 

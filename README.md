@@ -253,6 +253,7 @@ Visit `http://localhost:3000` to explore:
 * **Sparse close-out model**: machine facts stay automatic while qualitative outcomes are recorded only when actually judged.
 * **3-part architecture deep dive**: understand the lifecycle, package ownership boundaries, and sparse learning model without reproducing internal workflow phases.
 * **One observed run**: the `EMAIL-1` walkthrough condensed into a table of steps, exit codes and returned next actions.
+* **Documentation by question**: links into `voku/agent-loop/docs/` (quick start, lifecycle, human authority, agent field guide, non-PHP projects, index).
 * **The toolchain**: every package, what it owns, and a link to its README.
 * **Release highlights with sources**: review dated, tagged changes without inferring optional Runner/UI compatibility from the core tag.
 * **Evidence Lab**: understand when to discard an implementation probe or promote a verified invariant into a regression test.
