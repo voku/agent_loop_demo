@@ -64,19 +64,19 @@ export function PromoOverviewPage() {
       text: "verify and finish reuse a pass on the same candidate, tree and environment instead of running the full suite again."
     },
     {
+      tag: "0.21.3 · Honest evidence",
+      title: "Reused is not executed",
+      text: "A Finding that finish records now says a reused pass was \"Reused, not executed\" instead of claiming it was observed."
+    },
+    {
+      tag: "0.21.3 · Closure",
+      title: "A closed Run stays closed",
+      text: "Later edits in the checkout leave a finished Run complete with next action none; enter no longer reopens it."
+    },
+    {
       tag: "0.21.0 · Planning",
       title: "Validation guidance before approval",
       text: "Declare prepare and checks in init.json; plans and approval cards warn about omitted checks. Warnings only."
-    },
-    {
-      tag: "0.21.2 · Recovery",
-      title: "Rejections are no longer dead ends",
-      text: "workflow retire --revision retires a rejected Contract revision, with or without a Run."
-    },
-    {
-      tag: "0.21.0 · Breaking",
-      title: "Decision advice removed",
-      text: "It shipped before any benefit was shown, so the integration and its dependency are gone."
     }
   ];
 
@@ -238,7 +238,7 @@ export function PromoOverviewPage() {
               {/* Badges */}
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 justify-start lg:justify-end">
                 <span className="px-3 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  agent-loop 0.21.2
+                  agent-loop 0.21.3
                 </span>
                 <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
                   PHP 8.3+
@@ -573,15 +573,15 @@ export function PromoOverviewPage() {
                   Source-linked release highlights · 29 Nov 2026
                 </div>
                 <h3 id="release-highlights" className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 mt-1">
-                  Less re-running. Fewer dead ends. One less dependency.
+                  Less re-running. Honest evidence. Runs that stay closed.
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  Checked against the tagged 0.21.2 changelog (0.20.113 to 0.21.2). This is a dated snapshot,
+                  Checked against the tagged 0.21.3 changelog (0.20.113 to 0.21.3). This is a dated snapshot,
                   not a claim that every open pull request or optional consumer is released.
                 </p>
               </div>
               <a
-                href="https://github.com/voku/agent-loop/blob/0.21.2/CHANGELOG.md"
+                href="https://github.com/voku/agent-loop/blob/0.21.3/CHANGELOG.md"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 inline-flex items-center gap-2 px-3 py-2 bg-white border border-blue-300 rounded-lg text-xs font-mono font-bold text-blue-800 hover:bg-blue-50 transition-colors"
@@ -730,7 +730,7 @@ export function PromoOverviewPage() {
                 Keep the agent. Add a workflow around it.
               </div>
               <div className="text-slate-500 text-xs">
-                Updated against agent-loop 0.21.2 • 29 Nov 2026
+                Updated against agent-loop 0.21.3 • 29 Nov 2026
               </div>
             </div>
           </div>

@@ -106,13 +106,15 @@ Keep useful lessons ──► deterministic checks ──► faster, cheaper fut
 
 ---
 
-## Verified Release Highlights (29 November 2026)
+## Verified Release Highlights (29 November 2026, agent-loop 0.21.3)
 
-The landing page is a dated overview of released functionality, **not** a second lifecycle specification. The executable contracts live in [`voku/agent-loop`](https://github.com/voku/agent-loop) and its [changelog](https://github.com/voku/agent-loop/blob/0.21.2/CHANGELOG.md).
+The landing page is a dated overview of released functionality, **not** a second lifecycle specification. The executable contracts live in [`voku/agent-loop`](https://github.com/voku/agent-loop) and its [changelog](https://github.com/voku/agent-loop/blob/0.21.3/CHANGELOG.md).
 
 | Tagged version | Verified change | Important boundary |
 | --- | --- | --- |
 | `0.20.113`, `0.21.2` | `verify` and `finish` reuse a validation pass on the same candidate, tree and environment instead of executing it again | A pass is reused only while its `validation_identity` receipt still matches |
+| `0.21.3` | A reused validation pass is labelled "Reused, not executed" in the Finding `finish` records | Wording of evidence only; reuse rules unchanged |
+| `0.21.3` | A Run that `finish` closed stays closed: later checkout edits leave it complete with next action `none` | `enter` no longer reopens a closed Run's Session |
 | `0.21.0` | Validation guidance before approval: `.agent-loop/init.json` `contract.validation` declares `prepare` and `checks`; plans and approval cards warn about omitted checks | Warnings only: nothing is executed, refused or approved because of them |
 | `0.21.2` | `workflow retire <task> --revision <n>` retires a rejected Contract revision, with or without a Run | Retirement is final; it never approves anything |
 | `0.21.0` | **Breaking:** the decision-advice integration and the `voku/agent-decision` dependency are removed | Its value was never measured; this is not a finding that it has none |
@@ -188,6 +190,13 @@ When specialized or recovery workflows are needed (run `vendor/bin/agent-loop he
 | [`voku/agent-decision`](https://github.com/voku/agent-decision) | Experimental bounded, advisory-only decision helper |
 | [`voku/agent-dotfiles`](https://github.com/voku/agent-dotfiles) | Shell dotfiles for non-interactive agent shells |
 
+Works with the toolchain and on its own:
+
+| Package | Does |
+| :--- | :--- |
+| [`voku/phpstan-agent-format`](https://github.com/voku/phpstan-agent-format) | PHPStan error formatter for coding-agent repair loops |
+| [`voku/itp-context`](https://github.com/voku/itp-context) | Architecture context attributes and enum rules for PHP projects |
+
 `voku/agent-loop-runner` is an optional execution plane that consumes Loop authority; Loop never depends on it.
 
 ---
@@ -254,7 +263,7 @@ Visit `http://localhost:3000` to explore:
 * **3-part architecture deep dive**: understand the lifecycle, package ownership boundaries, and sparse learning model without reproducing internal workflow phases.
 * **One observed run**: the `EMAIL-1` walkthrough condensed into a table of steps, exit codes and returned next actions.
 * **Documentation by question**: links into `voku/agent-loop/docs/` (quick start, lifecycle, human authority, agent field guide, non-PHP projects, index).
-* **The toolchain**: every package, what it owns, and a link to its README.
+* **The toolchain**: every package, what it owns, one guarantee from its README, and a link to it.
 * **Release highlights with sources**: review dated, tagged changes without inferring optional Runner/UI compatibility from the core tag.
 * **Evidence Lab**: understand when to discard an implementation probe or promote a verified invariant into a regression test.
 
