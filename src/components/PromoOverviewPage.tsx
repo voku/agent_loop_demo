@@ -33,7 +33,8 @@ export function PromoOverviewPage() {
   const terminalCommands = [
     "composer require --dev voku/agent-loop",
     "vendor/bin/agent-loop init scaffold --demo --agent=codex",
-    "vendor/bin/agent-loop init doctor",
+    "vendor/bin/agent-loop init host-status --agent=codex --format=json",
+    "# Follow setup actions and commit the scaffold before entering the task",
     "# Start a fresh Codex session (or restart if already running)",
     "vendor/bin/agent-loop enter DEMO-1 --format=json"
   ];
@@ -205,6 +206,14 @@ export function PromoOverviewPage() {
               <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed font-normal">
                 A local-first PHP workflow around the coding agent you already use: durable task intent, bounded context, explicit evidence, and learning only when the evidence says there is something worth keeping.
               </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md" className="px-4 py-2 rounded-lg bg-blue-700 text-white font-semibold text-sm hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
+                  Start your first governed task
+                </a>
+                <a href="https://github.com/voku/agent-loop/blob/main/CHANGELOG.md" className="text-sm font-semibold text-blue-700 underline underline-offset-2">
+                  Current changelog
+                </a>
+              </div>
             </div>
 
             {/* Badges & Handwritten Script */}
@@ -212,7 +221,7 @@ export function PromoOverviewPage() {
               {/* Badges */}
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 justify-start lg:justify-end">
                 <span className="px-3 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  Release notes · Nov 2026
+                  Release snapshot · 29 Nov 2026
                 </span>
                 <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
                   PHP 8.3+
@@ -541,18 +550,18 @@ export function PromoOverviewPage() {
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
               <div className="max-w-2xl">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-blue-700">
-                  Source-linked release highlights · 2 Nov 2026
+                  Source-linked release highlights · 29 Nov 2026
                 </div>
                 <h3 id="release-highlights" className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 mt-1">
-                  Better evidence. Clearer decisions. Fewer invented gates.
+                  Reuse evidence, preserve authority, finish once.
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  Checked against the tagged 0.20.80 changelog. This is a dated snapshot,
-                  not a claim that every open pull request or optional consumer is released.
+                  Checked against the tagged 0.21.3 changelog. This is a dated core snapshot,
+                  not a claim about every host, optional consumer or open pull request.
                 </p>
               </div>
               <a
-                href="https://github.com/voku/agent-loop/blob/0.20.80/CHANGELOG.md"
+                href="https://github.com/voku/agent-loop/blob/0.21.3/CHANGELOG.md"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 inline-flex items-center gap-2 px-3 py-2 bg-white border border-blue-300 rounded-lg text-xs font-mono font-bold text-blue-800 hover:bg-blue-50 transition-colors"
@@ -563,24 +572,24 @@ export function PromoOverviewPage() {
             </div>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
               <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.80 · Context</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Source-linked ITP guidance</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Advisory context in PHPStan Agent Format. No runtime behavior change.</p>
+                <div className="font-mono text-xs font-black text-blue-700">0.21.2 · Validation</div>
+                <div className="font-bold text-slate-900 text-sm mt-1">Reuse matching validation evidence</div>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Verify and finish can reuse an identical eligible pass. Changed or unknown identity executes again.</p>
               </div>
               <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.79 · Authority</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Fail-closed actor boundaries</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Rejects caller-controlled standing: pseudo-actors. No standing approvals.</p>
+                <div className="font-mono text-xs font-black text-blue-700">0.20.112–0.21.2 · Authority</div>
+                <div className="font-bold text-slate-900 text-sm mt-1">Rejection really stops work</div>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">A named human must decide to re-plan or retire a rejected Contract. Ordinary approval is still required for a new revision.</p>
               </div>
               <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.78 · Human UX</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Explain the actual decision</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Configured-language CLI decisions show scope, changes and available choices.</p>
+                <div className="font-mono text-xs font-black text-blue-700">0.21.3 · Lifecycle</div>
+                <div className="font-bold text-slate-900 text-sm mt-1">Completed Runs stay complete</div>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Later edits do not reopen a closed Run. An amendment needs a new approved revision and Run.</p>
               </div>
               <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.76–77 · Testing</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Opt-in Evidence Lab</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Disposable PHPUnit probes stay separate from maintained regression tests.</p>
+                <div className="font-mono text-xs font-black text-blue-700">0.21.3 · Consumer onboarding</div>
+                <div className="font-bold text-slate-900 text-sm mt-1">One installed-Composer walkthrough</div>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">The guide records an observed 0.20.112 consumer Run. Your actual next_action remains authoritative.</p>
               </div>
             </div>
           </section>
@@ -618,7 +627,7 @@ export function PromoOverviewPage() {
                   <span>Fresh-Session Boundary:</span>
                 </div>
                 <p>
-                  Scaffold project assets before starting the host session that should consume them. Replace <code className="font-mono bg-white/80 px-1 py-0.5 rounded border border-amber-300 text-amber-900 font-semibold">codex</code> with the coding host you actually use. The scaffold command installs repository assets; restart the host session to ensure it loads them.
+                  Scaffold project assets and follow the reported setup actions before starting the host session that should consume them. Replace <code className="font-mono bg-white/80 px-1 py-0.5 rounded border border-amber-300 text-amber-900 font-semibold">codex</code> with the coding host you actually use. The scaffold command installs repository assets; start a fresh host session so it can consume them. Projection alone does not prove runtime consumption.
                 </p>
               </div>
 
@@ -714,7 +723,7 @@ export function PromoOverviewPage() {
                 Keep the agent. Add a workflow around it.
               </div>
               <div className="text-slate-500 text-xs">
-                Updated against agent-loop 0.20.80 • 2 Nov 2026
+                Verified release snapshot: 0.21.3 • 29 Nov 2026
               </div>
             </div>
           </div>
