@@ -15,10 +15,14 @@ const runSteps: RunStep[] = [
   { step: "init host-status", exit: 0, kind: "command", note: "Asked for setup sync-policy; the re-check returned none." },
   { step: "enter (no Contract)", exit: 1, kind: "command_template", note: "Returned a workflow plan template for the agent to fill from evidence." },
   { step: "workflow plan", exit: 0, kind: "decision_required", note: "Wrote revision 1: two files in scope, vendor/bin/phpunit as validation. Authorized nothing." },
-  { step: "workflow approve", exit: 0, kind: "human decision", note: "The developer read the approval card and approved. The only human decision in the run.", human: true },
+  { step: "workflow approve", exit: 0, kind: "—", note: "The developer read the approval card and approved. The only human decision in the run.", human: true },
   { step: "enter (approved)", exit: 0, kind: "command", note: "Prepared Run, Session and Recall; pointed at pipeline status." },
-  { step: "pipeline stage / submit", exit: 0, kind: "host_work", note: "investigate, build, then correctness and blind-spot reviews in fresh subagent contexts." },
-  { step: "pipeline run ×2", exit: 0, kind: "command", note: "Validation before review, then verify on the exact candidate." },
+  { step: "pipeline submit (investigate)", exit: 0, kind: "host_work", note: "Read-only investigation, submitted as completed." },
+  { step: "pipeline submit (build)", exit: 0, kind: "command", note: "The agent edited the two approved files; pointed at pipeline run." },
+  { step: "pipeline run (pre-review-validation)", exit: 0, kind: "host_work", note: "Ran the Contract's validation before review." },
+  { step: "pipeline submit (correctness-review)", exit: 0, kind: "host_work", note: "Reviewed in a fresh subagent context; passed." },
+  { step: "pipeline submit (blindspot-review)", exit: 0, kind: "command_template", note: "Reviewed in a fresh subagent context; passed. Returned a pipeline run template for the candidate workspace." },
+  { step: "pipeline run (verify)", exit: 0, kind: "command", note: "Ran the validation again on the exact candidate; pointed at finish." },
   { step: "finish ×3", exit: 1, kind: "command_template", note: "Acknowledge the review digest, then record Learning. An unvalidated Finding was refused." },
   { step: "finish --learning follow_up_required", exit: 0, kind: "none", note: "complete=true. workflow status reports complete." }
 ];
@@ -84,7 +88,8 @@ export function ObservedRunSection() {
                   <td className="px-4 py-3 font-mono text-xs whitespace-nowrap">
                     {row.human ? (
                       <span className="inline-flex items-center gap-1 text-amber-800 font-bold">
-                        <UserCheck className="w-3.5 h-3.5" />
+                        <UserCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span className="sr-only">Human decision, returned kind: </span>
                         {row.kind}
                       </span>
                     ) : (
