@@ -43,7 +43,7 @@ const packages: Package[] = [
   {
     name: "agent-graph",
     owns: "Deterministic SQLite graph index and runtime",
-    guarantee: "Checksum-verified sqlite-vec; schema v2 kept query results identical.",
+    guarantee: "Bundled sqlite-vec is checksum-verified; schema v2 kept query results identical.",
     group: "context"
   },
   {
@@ -79,7 +79,7 @@ const packages: Package[] = [
   {
     name: "agent-dotfiles",
     owns: "Shell dotfiles for non-interactive agent shells",
-    guarantee: "agent_head says when it truncates; agent_deactivate restores env exactly.",
+    guarantee: "agent_head says when it truncates; agent_deactivate undoes what activation set.",
     group: "related"
   },
   {
