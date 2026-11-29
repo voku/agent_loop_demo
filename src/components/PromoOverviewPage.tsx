@@ -25,6 +25,8 @@ import {
 } from "lucide-react";
 import { AgentLoopMark } from "./AgentLoopLogo";
 import { DeepDiveChapters } from "./DeepDiveChapters";
+import { ObservedRunSection } from "./ObservedRunSection";
+import { ToolchainSection } from "./ToolchainSection";
 
 export function PromoOverviewPage() {
   const [activeTab, setActiveTab] = useState<"overview" | "deepdive">("overview");
@@ -33,8 +35,8 @@ export function PromoOverviewPage() {
   const terminalCommands = [
     "composer require --dev voku/agent-loop",
     "vendor/bin/agent-loop init scaffold --demo --agent=codex",
-    "vendor/bin/agent-loop init doctor",
-    "# Start a fresh Codex session (or restart if already running)",
+    "vendor/bin/agent-loop init host-status --agent=codex --format=json",
+    "# Follow its next_action, then start a fresh Codex session",
     "vendor/bin/agent-loop enter DEMO-1 --format=json"
   ];
 
@@ -53,6 +55,29 @@ export function PromoOverviewPage() {
   const scrollToWorkflow = () => {
     document.getElementById("workflow-walkthrough")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const releaseHighlights = [
+    {
+      tag: "0.20.113 · 0.21.2 · Speed",
+      title: "Validate once per candidate",
+      text: "verify and finish reuse a pass on the same candidate, tree and environment instead of running the full suite again."
+    },
+    {
+      tag: "0.21.0 · Planning",
+      title: "Validation guidance before approval",
+      text: "Declare prepare and checks in init.json; plans and approval cards warn about omitted checks. Warnings only."
+    },
+    {
+      tag: "0.21.2 · Recovery",
+      title: "Rejections are no longer dead ends",
+      text: "workflow retire --revision retires a rejected Contract revision, with or without a Run."
+    },
+    {
+      tag: "0.21.0 · Breaking",
+      title: "Decision advice removed",
+      text: "It shipped before any benefit was shown, so the integration and its dependency are gone."
+    }
+  ];
 
   const workflowSteps = [
     {
@@ -108,13 +133,13 @@ export function PromoOverviewPage() {
           </a>
 
           {/* Navigation Links & Action */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
             <button
               onClick={() => {
                 setActiveTab("overview");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-colors cursor-pointer hidden sm:flex items-center gap-1.5 ${
+              className={`px-2 sm:px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-colors cursor-pointer hidden sm:flex items-center gap-1.5 ${
                 activeTab === "overview"
                   ? "bg-slate-100 text-blue-600"
                   : "text-slate-700 hover:text-blue-600 hover:bg-slate-100"
@@ -131,10 +156,10 @@ export function PromoOverviewPage() {
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }, 50);
               }}
-              className="px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-2 sm:px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer flex items-center gap-1.5"
             >
               <RotateCw className="w-3.5 h-3.5 text-blue-600" />
-              <span>4-Step Workflow</span>
+              <span><span className="hidden sm:inline">4-Step </span>Workflow</span>
             </button>
 
             <button
@@ -142,7 +167,7 @@ export function PromoOverviewPage() {
                 setActiveTab("deepdive");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
+              className={`px-2 sm:px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "deepdive"
                   ? "bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs"
                   : "text-slate-700 hover:text-blue-600 hover:bg-slate-100"
@@ -160,7 +185,7 @@ export function PromoOverviewPage() {
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }, 50);
               }}
-              className="px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer hidden md:flex items-center gap-1.5"
+              className="px-2 sm:px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer hidden md:flex items-center gap-1.5"
             >
               <Terminal className="w-3.5 h-3.5 text-slate-600" />
               <span>Quickstart</span>
@@ -170,10 +195,10 @@ export function PromoOverviewPage() {
               href="https://github.com/voku/agent-loop"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-colors shadow-2xs"
+              className="px-2.5 sm:px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-colors shadow-2xs"
             >
               <span>GitHub</span>
-              <ExternalLink className="w-3 h-3 text-cyan-300" />
+              <ExternalLink className="w-3 h-3 text-cyan-300 hidden sm:block" />
             </a>
           </div>
         </div>
@@ -212,7 +237,7 @@ export function PromoOverviewPage() {
               {/* Badges */}
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 justify-start lg:justify-end">
                 <span className="px-3 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  Release notes · Nov 2026
+                  agent-loop 0.21.2
                 </span>
                 <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
                   PHP 8.3+
@@ -541,18 +566,18 @@ export function PromoOverviewPage() {
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
               <div className="max-w-2xl">
                 <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-blue-700">
-                  Source-linked release highlights · 2 Nov 2026
+                  Source-linked release highlights · 29 Nov 2026
                 </div>
                 <h3 id="release-highlights" className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 mt-1">
-                  Better evidence. Clearer decisions. Fewer invented gates.
+                  Less re-running. Fewer dead ends. One less dependency.
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  Checked against the tagged 0.20.80 changelog. This is a dated snapshot,
+                  Checked against the tagged 0.21.2 changelog (0.20.113 to 0.21.2). This is a dated snapshot,
                   not a claim that every open pull request or optional consumer is released.
                 </p>
               </div>
               <a
-                href="https://github.com/voku/agent-loop/blob/0.20.80/CHANGELOG.md"
+                href="https://github.com/voku/agent-loop/blob/0.21.2/CHANGELOG.md"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 inline-flex items-center gap-2 px-3 py-2 bg-white border border-blue-300 rounded-lg text-xs font-mono font-bold text-blue-800 hover:bg-blue-50 transition-colors"
@@ -562,26 +587,13 @@ export function PromoOverviewPage() {
               </a>
             </div>
             <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
-              <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.80 · Context</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Source-linked ITP guidance</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Advisory context in PHPStan Agent Format. No runtime behavior change.</p>
-              </div>
-              <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.79 · Authority</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Fail-closed actor boundaries</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Rejects caller-controlled standing: pseudo-actors. No standing approvals.</p>
-              </div>
-              <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.78 · Human UX</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Explain the actual decision</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Configured-language CLI decisions show scope, changes and available choices.</p>
-              </div>
-              <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.76–77 · Testing</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Opt-in Evidence Lab</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Disposable PHPUnit probes stay separate from maintained regression tests.</p>
-              </div>
+              {releaseHighlights.map((item) => (
+                <div key={item.title} className="bg-white border border-blue-200 rounded-2xl p-3.5">
+                  <div className="font-mono text-xs font-black text-blue-700">{item.tag}</div>
+                  <div className="font-bold text-slate-900 text-sm mt-1">{item.title}</div>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.text}</p>
+                </div>
+              ))}
             </div>
           </section>
 
@@ -714,7 +726,7 @@ export function PromoOverviewPage() {
                 Keep the agent. Add a workflow around it.
               </div>
               <div className="text-slate-500 text-xs">
-                Updated against agent-loop 0.20.80 • 2 Nov 2026
+                Updated against agent-loop 0.21.2 • 29 Nov 2026
               </div>
             </div>
           </div>
@@ -783,6 +795,10 @@ export function PromoOverviewPage() {
             </a>
           </div>
         </section>
+
+        <ObservedRunSection />
+
+        <ToolchainSection />
 
         {/* DEEP DIVE ARCHITECTURE BANNER */}
         <div className="bg-gradient-to-r from-[#0B1528] via-[#10203a] to-[#0B1528] border border-cyan-800/60 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
