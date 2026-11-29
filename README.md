@@ -154,39 +154,50 @@ vendor/bin/agent-loop finish <task-id> --format=json
 
 ### Specialist Front Doors & Diagnostic Commands
 
-When specialized or recovery workflows are needed:
+When specialized or recovery workflows are needed (run `vendor/bin/agent-loop help` for the full catalog):
 
 | Command | Purpose |
 | :--- | :--- |
-| `vendor/bin/agent-loop quick --file <path> "<intent>"` | Low-ceremony fast path for surgical 1–2 file changes (diff ceiling <= 60 lines). |
-| `vendor/bin/agent-loop repair <task-id>` | Targeted recovery after an observed test failure with a strict 2-attempt budget. |
-| `vendor/bin/agent-loop pipeline <task-id> --stage=<stage>` | Multi-stage execution runner (surgical, standard, hardened). |
-| `vendor/bin/agent-loop workflow manifest <task-id>` | Read-only unified JSON projection connecting all owner artifacts. |
-| `vendor/bin/agent-loop workflow plan <task-id> --file <f> ...` | Proposes a candidate Contract with mutation scope and validation plan. |
-| `vendor/bin/agent-loop workflow approve <task-id> --by <user>` | Human seal approving the Contract revision and mutation boundary. |
-| `vendor/bin/agent-loop edit '<Symbol>' -- '<intent>'` | Specialist symbol-scoped edit bundle using structural code intelligence. |
-| `vendor/bin/agent-loop board card show <task-id>` | Inspect a Git-native task card. |
-| `vendor/bin/agent-loop learn proposal-approve <id>` | Promotes a reviewed finding proposal into a durable project decision. |
-| `vendor/bin/agent-loop init doctor` | Diagnostic report of host readiness, adapters, and projected assets. |
+| `vendor/bin/agent-loop quick [TASK-ID] "<goal>" --file=<path>` | Fast path for a bounded surgical change to up to 2 files. |
+| `vendor/bin/agent-loop repair <task-id> [--max-attempts=2]` | Inspect the latest validation failure and project a bounded repair instruction. |
+| `vendor/bin/agent-loop pipeline <status\|stage\|run\|submit> <task-id>` | Drive the stages of a governed Run's execution profile. |
+| `vendor/bin/agent-loop workflow plan <task-id> --by <actor> --file <f> ...` | Propose a Contract revision with mutation scope and validation plan. |
+| `vendor/bin/agent-loop workflow approve <task-id> --revision <n> --by <human>` | Record a human approval of that exact Contract revision. |
+| `vendor/bin/agent-loop workflow status <task-id> --format=json` | Read-only lifecycle state of a task. |
+| `vendor/bin/agent-loop edit CLASS::METHOD -- '<instruction>'` | Symbol-scoped edit bundle built from map and Recall. |
+| `vendor/bin/agent-loop board <command>` | Inspect and change Git-native task cards (`board help`). |
+| `vendor/bin/agent-loop learn <command>` | Findings, proposals and durable guidance (`learn help`). |
+| `vendor/bin/agent-loop init host-status --format=json` | Host readiness with the next setup action to take. |
 
 ---
 
-## The 10 Focused Packages
+## The Toolchain
 
-`agent-loop` is an umbrella architecture composed of focused, single-responsibility packages:
+`agent-loop` composes focused, single-responsibility packages. Each one can be used on its own:
 
-| Package | Role | Core Responsibility | Key Artifact |
-| :--- | :--- | :--- | :--- |
-| **`voku/agent-loop`** | Kernel & Governance | Contract/Run lifecycle, cross-owner policy, routing, quality gates. | Run Manifest v1 & `next_action_kind` |
-| **`voku/agent-kanban`** | Board & Tasks | Git-native Markdown work items, deterministic parsing, task cards. | `docs/kanban/*.md` cards & hashes |
-| **`voku/agent-session`** | Working Memory | Task-local mutable state, validation evidence, pruneable retention. | Process execution proof & exit logs |
-| **`voku/agent-map`** | Code Intelligence | Structural PHP repository maps, AST dependency graphs, caller/callee. | Symbol index & dependency graph |
-| **`voku/agent-edit`** | Deterministic Editing | Plan validation, transactional apply, and verification. | Typed edit plan and verification result |
-| **`voku/agent-recall-compiler`** | Context & Prompts | Token-budgeted prompt compilation with active, approved rules only. | Governed prompt briefing (0 landfill) |
-| **`voku/agent-learning`** | Durable Learning | Reviewable findings, proposals, and durable decision lineage. | Corroborated findings & decisions |
-| **`voku/agent-loop-runner`** | Execution Plane | Optional isolated Git worktree runner and host execution sandbox. | Worktree isolation & runner adapters |
-| **`voku/agent-ui`** | Control Plane | Local server-rendered human cockpit for board, tasks, and evidence. | Visual human review cockpit |
-| **`voku/agent-skills`** | Guidance Catalog | Portable engineering skills, review lenses, and analysis guides. | Cross-host skills & prompt assets |
+| Package | Owns |
+| :--- | :--- |
+| [**`voku/agent-loop`**](https://github.com/voku/agent-loop) | Task Contracts, lifecycle, next actions, validation and review gates |
+| [`voku/agent-kanban`](https://github.com/voku/agent-kanban) | Git-native Markdown board and card semantics |
+| [`voku/agent-session`](https://github.com/voku/agent-session) | Per-task working memory, decisions and checkpoints |
+| [`voku/agent-map`](https://github.com/voku/agent-map) | Read-only repository symbol maps and typed edit plans |
+| [`voku/agent-edit`](https://github.com/voku/agent-edit) | Transactional, verified application of edit plans |
+| [`voku/agent-graph`](https://github.com/voku/agent-graph) | Deterministic SQLite graph index and runtime |
+| [`voku/agent-recall-compiler`](https://github.com/voku/agent-recall-compiler) | Bounded task context (Recall) and prompt recipes |
+| [`voku/agent-learning`](https://github.com/voku/agent-learning) | Reviewable findings, proposals and durable guidance |
+| [`voku/agent-skills`](https://github.com/voku/agent-skills) | Portable engineering skills for coding agents |
+| [`voku/agent-ui`](https://github.com/voku/agent-ui) | Local server-rendered control plane for humans |
+| [`voku/agent-decision`](https://github.com/voku/agent-decision) | Experimental bounded, advisory-only decision helper |
+| [`voku/agent-dotfiles`](https://github.com/voku/agent-dotfiles) | Shell dotfiles for non-interactive agent shells |
+
+Works with the toolchain and on its own:
+
+| Package | Does |
+| :--- | :--- |
+| [`voku/phpstan-agent-format`](https://github.com/voku/phpstan-agent-format) | PHPStan error formatter for coding-agent repair loops |
+| [`voku/itp-context`](https://github.com/voku/itp-context) | Architecture context attributes and enum rules for PHP projects |
+
+`voku/agent-loop-runner` is an optional execution plane that consumes Loop authority; Loop never depends on it.
 
 ---
 
@@ -220,7 +231,7 @@ Install as a development dependency:
 composer require --dev voku/agent-loop
 ```
 
-Start the tutorial path used by the marketing page:
+Start the tutorial path used by the landing page:
 
 ```bash
 vendor/bin/agent-loop init scaffold --demo --agent=codex
@@ -232,7 +243,8 @@ vendor/bin/agent-loop enter DEMO-1 --format=json
 Replace `codex` with the coding host you actually use. Asset projection does not prove runtime consumption. Then follow the returned
 `next_action_kind` and `next_action`; do not insert a separate phase checklist.
 The executable tutorial source of truth is
-[`voku/agent-loop/docs/quick-start.md`](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md).
+[`voku/agent-loop/docs/quick-start.md`](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md),
+which walks one observed run (`EMAIL-1`) from `composer require` to a complete governed Run.
 
 ---
 
@@ -249,6 +261,9 @@ Visit `http://localhost:3000` to explore:
 * **4-step everyday workflow**: `enter` → canonical next action → normal implementation → `finish`.
 * **Sparse close-out model**: machine facts stay automatic while qualitative outcomes are recorded only when actually judged.
 * **3-part architecture deep dive**: understand the lifecycle, package ownership boundaries, and sparse learning model without reproducing internal workflow phases.
+* **One observed run**: the `EMAIL-1` walkthrough condensed into a table of steps, exit codes and returned next actions.
+* **Documentation by question**: links into `voku/agent-loop/docs/` (quick start, lifecycle, human authority, agent field guide, non-PHP projects, index).
+* **The toolchain**: every package, what it owns, one guarantee from its README, and a link to it.
 * **Release highlights with sources**: review dated, tagged changes without inferring optional Runner/UI compatibility from the core tag.
 * **Evidence Lab**: understand when to discard an implementation probe or promote a verified invariant into a regression test.
 

@@ -1,5 +1,5 @@
 {
-  "name": "agent-loop — Governed Local Workflows for Coding Agents",
+  "name": "agent-loop — Deterministic Workflows for Coding Agents",
   "description": "A local-first PHP workflow kernel for governed coding-agent work: durable task authority, bounded context, owner-backed evidence, sparse learning, and canonical next-action routing.",
   "requestFramePermissions": [],
   "majorCapabilities": [
