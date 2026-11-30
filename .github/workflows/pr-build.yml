@@ -76,6 +76,7 @@ jobs:
           assert 'https://github.com/voku/agent-loop/blob/main/docs/quick-start.md' in page.main_links
           assert 'https://github.com/voku/agent-loop/blob/main/CHANGELOG.md' in page.main_links
           assert 'https://github.com/voku/agent-loop' in page.main_links
+          assert 'https://gist.github.com/voku/40d89d49259eaa598a903fcfeb615b9b' in page.main_links
           assert page.canonical == ['https://voku.github.io/agent_loop_demo/']
           assert page.meta['og:url'] == page.canonical[0]
           assert page.meta.get('description') and page.meta.get('og:title')

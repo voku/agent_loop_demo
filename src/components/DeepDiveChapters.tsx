@@ -11,6 +11,7 @@ import {
   Workflow
 } from "lucide-react";
 import { AgentLoopMark } from "./AgentLoopLogo";
+import { CodelightPhilosophy } from "./CodelightPhilosophy";
 
 const ownerRows = [
   {
@@ -140,6 +141,8 @@ export function DeepDiveChapters({ onBackToOverview }: { onBackToOverview?: () =
           </div>
         </div>
       </section>
+
+      <CodelightPhilosophy detailed />
 
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className="bg-[#0B1528] text-white border border-slate-800 rounded-3xl p-6 shadow-xl space-y-5">

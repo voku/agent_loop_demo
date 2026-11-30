@@ -14,6 +14,10 @@
 
 ## The Core Philosophy: Why a Governed Workflow?
 
+Agent Loop puts the principles of the [Codelight Manifesto](https://gist.github.com/voku/40d89d49259eaa598a903fcfeb615b9b) into practice.
+
+The Codelight Manifesto treats software engineering as an evidence-driven, continuously learning process in which humans and AI agents collaborate under incomplete knowledge. Autonomy comes from clear objectives, verifiable evidence, and explicit decision boundaries, rather than blind trust or ever-growing sets of rules. The goal is not to eliminate mistakes entirely, but to make them detectable, understandable, recoverable, and less likely to recur through structural improvements.
+
 ### 1. Workflow Tokens Buy Handover Resilience
 Running a governed workflow uses slightly more tokens upfront than throwing raw prompts into a chat. In return, **the task survives the chat**.
 * If an agent context window runs out, the model hallucinates, or the session dies, the work is never lost.
