@@ -28,6 +28,7 @@ import { DeepDiveChapters } from "./DeepDiveChapters";
 import { ObservedRunSection } from "./ObservedRunSection";
 import { ToolchainSection } from "./ToolchainSection";
 import { DocsSection } from "./DocsSection";
+import { CODELIGHT_MANIFESTO_URL, CodelightPhilosophy } from "./CodelightPhilosophy";
 
 export function PromoOverviewPage() {
   const [activeTab, setActiveTab] = useState<"overview" | "deepdive">("overview");
@@ -551,6 +552,8 @@ export function PromoOverviewPage() {
 
           </div>
 
+          <CodelightPhilosophy />
+
           {/* RELEASE NOTES WITH EXPLICIT REVIEW DATE */}
           <section aria-labelledby="release-highlights" className="bg-[#eef6ff] border border-blue-200/80 rounded-3xl p-5 sm:p-6 shadow-xs">
             <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
@@ -846,7 +849,11 @@ export function PromoOverviewPage() {
             <span>voku/agent-loop • composer require --dev voku/agent-loop</span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap justify-center sm:justify-end items-center gap-3">
+            <a href={CODELIGHT_MANIFESTO_URL} className="hover:text-blue-600 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+              Codelight Manifesto
+            </a>
+            <span aria-hidden="true">•</span>
             <a
               href="https://github.com/voku/agent-loop"
               target="_blank"
