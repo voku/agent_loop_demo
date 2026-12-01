@@ -59,7 +59,7 @@ jobs:
               await page.getByRole('button', {name: 'Deep Dive', exact: true}).focus();
               await page.keyboard.press('Enter');
               await page.getByRole('heading', {name: 'Three ideas explain the architecture.'}).waitFor();
-              await page.getByRole('button', {name: /Overview/}).focus();
+              await page.getByRole('button', {name: '← Overview', exact: true}).focus();
               await page.keyboard.press('Enter');
               await title.waitFor();
               await page.close();
