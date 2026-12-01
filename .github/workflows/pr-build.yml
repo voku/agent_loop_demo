@@ -86,7 +86,7 @@ jobs:
           assert page.meta['twitter:card'] == 'summary_large_image'
           assert page.meta.get('og:image:alt') and page.meta.get('twitter:image:alt')
           image = Path('dist/social-preview.png').read_bytes()
-          assert image[:8] == b'\\x89PNG\\r\\n\\x1a\\n'
+          assert image[:8] == bytes.fromhex('89504e470d0a1a0a')
           assert struct.unpack('>II', image[16:24]) == (1200, 630)
           assert page.meta.get('description') and page.meta.get('og:title')
           assert page.meta.get('robots') == 'index, follow'
