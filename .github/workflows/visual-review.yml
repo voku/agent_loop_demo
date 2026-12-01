@@ -20,7 +20,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm install --no-save --no-package-lock playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - run: GITHUB_ACTIONS=false npm run build
       - name: Capture responsive screenshots and check overflow
         run: |
@@ -28,7 +28,7 @@ jobs:
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
           import { mkdir } from 'node:fs/promises';
-          const browser = await chromium.launch({headless: true});
+          const browser = await chromium.launch({headless: true, executablePath: '/usr/bin/google-chrome'});
           await mkdir('screenshots', {recursive: true});
           let failed = false;
           for (const width of [320, 375, 390, 768, 1440]) {
