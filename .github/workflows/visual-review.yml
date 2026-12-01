@@ -21,7 +21,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: npm run build
+      - run: GITHUB_ACTIONS=false npm run build
       - name: Capture responsive screenshots and check overflow
         run: |
           python3 -m http.server 4173 --directory dist > /tmp/preview.log 2>&1 &
