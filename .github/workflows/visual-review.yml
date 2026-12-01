@@ -1,4 +1,4 @@
-name: Visual review (PR draft)
+name: Responsive UI checks
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   screenshots:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -19,33 +19,51 @@ jobs:
           node-version: '26'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npm install --no-save --no-package-lock playwright@1.56.1
-      - run: google-chrome --version
       - run: GITHUB_ACTIONS=false npm run build
-      - name: Capture responsive screenshots and check overflow
+      - name: Install browser test tool outside project
+        run: npm install --prefix "$RUNNER_TEMP/visual-tools" --no-save --no-package-lock playwright@1.56.1
+      - name: Capture screenshots and exercise keyboard navigation
         run: |
           python3 -m http.server 4173 --directory dist > /tmp/preview.log 2>&1 &
           node --input-type=module <<'JS'
-          import { chromium } from 'playwright';
+          import assert from 'node:assert/strict';
           import { mkdir } from 'node:fs/promises';
+          const { chromium } = await import(`file://${process.env.RUNNER_TEMP}/visual-tools/node_modules/playwright/index.mjs`);
           const browser = await chromium.launch({headless: true, executablePath: '/usr/bin/google-chrome'});
           await mkdir('screenshots', {recursive: true});
-          let failed = false;
-          for (const width of [320, 375, 390, 768, 1440]) {
-            const page = await browser.newPage({viewport: {width, height: width < 500 ? 800 : 900}, reducedMotion: 'reduce'});
-            await page.goto('http://127.0.0.1:4173/', {waitUntil: 'networkidle'});
-            console.log('BEFORE',width,JSON.stringify(await page.evaluate(() => ({html:[document.documentElement.clientWidth,document.documentElement.scrollWidth],body:[document.body.clientWidth,document.body.scrollWidth],root:[document.querySelector('#root').clientWidth,document.querySelector('#root').scrollWidth]}))));
-            await page.screenshot({path: `screenshots/intro-${width}.png`, fullPage: true});
-            const sizes = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth, heading: document.querySelector('h1')?.innerText}));
-            console.log(JSON.stringify({width, ...sizes}));
-            if (sizes.scroll > sizes.viewport) console.log('EDGE', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('*')].map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',right:e.getBoundingClientRect().right,left:e.getBoundingClientRect().left,overflow:getComputedStyle(e).overflowX})).filter(e=>e.right>document.documentElement.clientWidth+1).sort((a,b)=>a.right-b.right).slice(0,40))));
-            if (sizes.scroll > sizes.viewport) console.log('WIDE', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('body *')].filter(e => e.scrollWidth > e.clientWidth+1 && getComputedStyle(e).overflowX === 'visible').slice(0,40).map(e => ({tag:e.tagName,cls:e.className?.baseVal ?? e.className, scroll:e.scrollWidth,client:e.clientWidth, text:e.textContent?.trim().slice(0,50)})))));
-            if (sizes.scroll > sizes.viewport) console.log('OVERFLOW', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && ![...function*(n){while(n){yield n;n=n.parentElement}}(e.parentElement)].some(p => p !== document.documentElement && p !== document.body && ['auto','scroll','hidden','clip'].includes(getComputedStyle(p).overflowX))).slice(0, 15).map(e => ({tag:e.tagName, class:e.className?.baseVal ?? e.className, text:e.textContent?.trim().slice(0,80), right:e.getBoundingClientRect().right})))));
-            if (sizes.scroll > sizes.viewport || !sizes.heading?.includes('Verifiable work')) failed = true;
-            await page.close();
+          try {
+            for (const width of [320, 375, 390, 768, 1440]) {
+              const page = await browser.newPage({viewport: {width, height: width < 500 ? 800 : 900}, reducedMotion: 'reduce'});
+              await page.goto('http://127.0.0.1:4173/', {waitUntil: 'networkidle'});
+              const title = page.getByRole('heading', {name: 'Same agent. Verifiable work.'});
+              await title.waitFor();
+              const size = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth}));
+              console.log(JSON.stringify({width, ...size}));
+              assert.equal(size.scroll, size.viewport, 'document overflows at ' + width);
+              const cta = page.getByRole('link', {name: 'Start your first governed task'});
+              assert.equal(await cta.getAttribute('href'), 'https://github.com/voku/agent-loop/blob/main/docs/quick-start.md');
+              assert.ok(await cta.isVisible(), 'quickstart is not visible');
+              await page.screenshot({path: `screenshots/intro-${width}.png`, fullPage: true});
+
+              // Verify keyboard focus and horizontal access to the recorded steps.
+              const table = page.getByRole('region', {name: 'Observed run steps, scroll horizontally'});
+              await table.focus();
+              assert.equal(await table.evaluate(el => document.activeElement === el), true);
+              if (width < 768) {
+                await page.keyboard.press('ArrowRight');
+                await page.waitForTimeout(300);
+                assert.ok(await table.evaluate(el => el.scrollLeft) > 0, 'table did not scroll by keyboard');
+              }
+
+              // The mobile header must expose an operable path back from the deep dive.
+              await page.getByRole('button', {name: 'Deep Dive', exact: true}).focus();
+              await page.keyboard.press('Enter');
+              await page.getByRole('heading', {name: /Deep Dive/}).first().waitFor();
+              await page.close();
+            }
+          } finally {
+            await browser.close();
           }
-          await browser.close();
-          if (failed) process.exitCode = 1;
           JS
       - name: Upload screenshots
         if: always()
