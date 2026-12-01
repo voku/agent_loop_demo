@@ -95,7 +95,7 @@ export function PromoOverviewPage() {
               <span className="font-mono text-base sm:text-lg font-black tracking-tight text-slate-950 flex items-center gap-2">
                 <span>agent-loop</span>
               </span>
-              <span className="text-[11px] text-slate-500 font-medium hidden md:block">
+              <span className="text-[11px] text-slate-500 font-medium hidden lg:block">
                 Deterministic Workflows for Coding Agents
               </span>
             </div>
@@ -108,7 +108,7 @@ export function PromoOverviewPage() {
                 setActiveTab("overview");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className={`px-2 sm:px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-colors cursor-pointer hidden sm:flex items-center gap-1.5 ${
+              className={`px-2 sm:px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-colors cursor-pointer hidden lg:flex items-center gap-1.5 ${
                 activeTab === "overview"
                   ? "bg-slate-100 text-blue-600"
                   : "text-slate-700 hover:text-blue-600 hover:bg-slate-100"
@@ -154,7 +154,7 @@ export function PromoOverviewPage() {
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }, 50);
               }}
-              className="px-2 sm:px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer hidden md:flex items-center gap-1.5"
+              className="px-2 sm:px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer hidden lg:flex items-center gap-1.5"
             >
               <Terminal className="w-3.5 h-3.5 text-slate-600" />
               <span>Quickstart</span>
