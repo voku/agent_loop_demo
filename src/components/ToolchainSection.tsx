@@ -125,11 +125,11 @@ export function ToolchainSection() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Ownership overview">
         {[
-          { title: "Human & coding host", detail: "The human makes authority-bearing decisions; the host performs authorized work.", names: "Human · coding host · optional agent-ui" },
+          { title: "Human & coding host", detail: "The human makes authority-bearing decisions; the host performs authorized work.", names: "Human · coding host · optional agent-ui and agent-skills" },
           { title: "Workflow kernel", detail: "Contracts and lifecycle route the next action and reconcile completion.", names: "agent-loop" },
           { title: "Task & evidence owners", detail: "Board state, working memory and validation records retain task facts.", names: "agent-kanban · agent-session" },
           { title: "Code & context", detail: "Repository maps, edit plans and bounded context support the work.", names: "agent-map · agent-edit · agent-graph · agent-recall-compiler" },
-          { title: "Learning", detail: "Findings and reviewed guidance can inform a deterministic check when warranted.", names: "agent-learning · agent-skills" },
+          { title: "Learning", detail: "Findings and reviewed guidance can inform a deterministic check when warranted.", names: "agent-learning" },
         ].map((area) => (
           <article key={area.title} className="rounded-2xl border border-slate-200 bg-white p-4">
             <h3 className="font-bold text-slate-950">{area.title}</h3>
