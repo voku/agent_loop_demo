@@ -142,8 +142,8 @@ export function PromoOverviewPage() {
                   : "text-slate-700 hover:text-blue-600 hover:bg-slate-100"
               }`}
             >
-              <Workflow className="w-3.5 h-3.5 text-blue-600" />
-              <span>Deep Dive</span>
+              <Workflow className="hidden sm:block w-3.5 h-3.5 text-blue-600" />
+              <span className="whitespace-nowrap">Deep Dive</span>
             </button>
 
             <button
