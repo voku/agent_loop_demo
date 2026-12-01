@@ -152,7 +152,7 @@ export function ObservedRunSection() {
           </table>
         </div>
         <div className="border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 leading-relaxed">
-          Exit 1 means &ldquo;not done yet, here is the next step&rdquo;, not failure. Observed with released agent-loop 0.20.112,
+          In this run, exit 1 indicated an incomplete step or refusal; non-zero exits can also signal errors. Observed with released agent-loop 0.20.112,
           PHP 8.3.6 and Claude Code as the host.
         </div>
       </div>
