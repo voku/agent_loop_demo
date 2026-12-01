@@ -1,21 +1,10 @@
 import React, { useState } from "react";
 import {
-  RotateCcw,
-  FileText,
-  HelpCircle,
-  AlertTriangle,
   Check,
-  Database,
-  FileCheck,
-  Lightbulb,
-  Users,
   Copy,
   Terminal,
-  ListTodo,
   Code2,
-  CheckCircle2,
   Rocket,
-  ArrowDown,
   ArrowRight,
   ExternalLink,
   Play,
@@ -99,7 +88,7 @@ export function PromoOverviewPage() {
           <a
             href={import.meta.env.BASE_URL}
             aria-label="Back to the agent-loop overview"
-            className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+            className="flex shrink-0 items-center gap-2 sm:gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
           >
             <AgentLoopMark className="w-8 h-4 sm:w-10 sm:h-5 text-blue-600" idPrefix="promo-nav-logo" />
             <div>
@@ -136,7 +125,7 @@ export function PromoOverviewPage() {
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }, 50);
               }}
-              className="px-2 sm:px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer flex items-center gap-1.5"
+              className="px-2 sm:px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer hidden sm:flex items-center gap-1.5"
             >
               <RotateCw className="w-3.5 h-3.5 text-blue-600" />
               <span><span className="hidden sm:inline">4-Step </span>Workflow</span>
@@ -197,360 +186,62 @@ export function PromoOverviewPage() {
             {/* ======================================================================= */}
             <div className="bg-white border border-slate-200/90 rounded-3xl shadow-xl p-5 sm:p-7 lg:p-9 space-y-8">
           
-          {/* HEADER ROW */}
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-4 border-b border-slate-100">
-            {/* Main Titles */}
-            <div className="space-y-3 max-w-4xl">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black tracking-tight leading-[1.08] text-slate-950">
-                Your coding agent can write code.{" "}
-                <span className="text-[#1d4ed8] block sm:inline">
-                  Agent Loop keeps the work reliable.
-                </span>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
+            <div className="space-y-5 min-w-0">
+              <p className="text-sm font-bold uppercase tracking-widest text-blue-700">A workflow for coding agents</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] text-slate-950">
+                Same agent.<br /><span className="text-blue-700">Verifiable work.</span>
               </h1>
-              <p className="text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed font-normal">
-                A deterministic, local-first PHP workflow around the coding agent you already use: durable task intent, bounded context, explicit evidence, and learning only when the evidence says there is something worth keeping.
+              <p className="max-w-2xl text-base sm:text-lg text-slate-700 leading-relaxed">
+                Keep your coding agent. Give its work an approved scope, a durable task, and evidence you can inspect.
               </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md" className="px-4 py-2 rounded-lg bg-blue-700 text-white font-semibold text-sm hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
+              <div className="flex flex-wrap items-center gap-4">
+                <a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md" className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-white font-semibold hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
                   Start your first governed task
                 </a>
-                <a href="https://github.com/voku/agent-loop/blob/main/CHANGELOG.md" className="text-sm font-semibold text-blue-700 underline underline-offset-2">
-                  Current changelog
-                </a>
+                <a href="#observed-run" className="text-sm font-semibold text-blue-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">Explore a real run</a>
               </div>
+              <p className="text-sm text-slate-600">Local-first · PHP 8.3+ · Composer · <a href="https://github.com/voku/agent-loop/blob/main/CHANGELOG.md" className="text-blue-700 underline underline-offset-2">Current changelog</a></p>
             </div>
 
-            {/* Badges & Handwritten Script */}
-            <div className="flex flex-col items-start lg:items-end gap-3 shrink-0 self-start lg:self-center">
-              {/* Badges */}
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 justify-start lg:justify-end">
-                <span className="px-3 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  Release snapshot · 29 Nov 2026
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  PHP 8.3+
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  Composer
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  MIT
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  local-first
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  deterministic
-                </span>
-                <span className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-800 text-xs font-mono font-bold tracking-tight shadow-2xs">
-                  provider-independent
-                </span>
+            <section aria-labelledby="difference-title" className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5 sm:p-6">
+              <h2 id="difference-title" className="text-lg font-bold text-slate-950">What changes?</h2>
+              <div className="mt-3 divide-y divide-blue-100">
+                {[
+                  ["Lost chat context", "Durable task and decisions"],
+                  ["Guessed scope", "Human-approved Contract"],
+                  ["Self-reported success", "Validation and review evidence"]
+                ].map(([before, after]) => (
+                  <div key={before} className="grid grid-cols-2 gap-3 py-3 text-sm sm:text-base">
+                    <span className="text-slate-600">{before}</span>
+                    <span className="font-semibold text-blue-900">{after}</span>
+                  </div>
+                ))}
               </div>
-
-              {/* Handwritten Note Stamp */}
-              <div className="pt-1.5 pr-2 transform -rotate-3 select-none">
-                <div
-                  style={{ fontFamily: "'Caveat', cursive" }}
-                  className="text-slate-500 font-bold text-2xl sm:text-3xl leading-[0.9] text-left lg:text-right tracking-wide drop-shadow-xs"
-                >
-                  <div>Same agent.</div>
-                  <div>More progress.</div>
-                  <div>That sticks.</div>
-                </div>
-              </div>
-            </div>
+            </section>
           </div>
 
-          {/* 3-COLUMN MAIN LAYOUT */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-            
-            {/* COLUMN 1: THE PROBLEM (LIGHT PINK / RED CARD) */}
-            <div className="lg:col-span-4 bg-[#fdf2f2] border border-rose-100 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-5 flex items-center gap-2">
-                  The problem
-                </h2>
-                
-                <div className="space-y-3">
-                  {/* 1. Chat reset */}
-                  <div className="bg-[#fee8e8]/90 border border-rose-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-rose-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-rose-200/80 text-rose-600 flex items-center justify-center shrink-0">
-                      <RotateCcw className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Chat reset</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        Reconstruct task, scope and decisions.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 2. Prompt sprawl */}
-                  <div className="bg-[#fee8e8]/90 border border-rose-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-rose-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-rose-200/80 text-rose-600 flex items-center justify-center shrink-0">
-                      <FileText className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Prompt sprawl</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        Stuff more repository text into context.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 3. Guesswork */}
-                  <div className="bg-[#fee8e8]/90 border border-rose-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-rose-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-rose-200/80 text-rose-600 flex items-center justify-center shrink-0">
-                      <HelpCircle className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Guesswork</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        The agent invents what should happen next.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 4. Looks good */}
-                  <div className="bg-[#fee8e8]/90 border border-rose-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-rose-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-rose-200/80 text-rose-600 flex items-center justify-center shrink-0">
-                      <AlertTriangle className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Looks good</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        Confidence quietly substitutes for evidence.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 5. Forgotten lessons */}
-                  <div className="bg-[#fee8e8]/90 border border-rose-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-rose-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-rose-200/80 text-rose-600 flex items-center justify-center shrink-0">
-                      <RotateCcw className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Forgotten lessons</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        The same failure gets rediscovered later.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <section aria-labelledby="control-flow-title" className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="control-flow-title" className="text-xl font-bold text-slate-950">How the work stays accountable</h2>
+              <a href="#workflow-walkthrough" className="text-sm font-semibold text-blue-700 underline underline-offset-4">See the workflow</a>
             </div>
-
-            {/* COLUMN 2: THE EVERYDAY LOOP (DARK BLUE CENTERPIECE) */}
-            <div className="lg:col-span-4 bg-[#0B1528] border border-slate-700/80 rounded-3xl p-5 sm:p-6 text-white shadow-2xl flex flex-col justify-between relative overflow-hidden">
-              <div>
-                {/* Header with Infinity Logo & Tag */}
-                <div className="flex items-center justify-between gap-2 mb-5">
-                  <div className="flex items-center gap-3">
-                    <AgentLoopMark className="w-9 h-4.5" idPrefix="promo-center-loop" />
-                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                      The everyday loop
-                    </h2>
-                  </div>
-                  <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest border-b-2 border-cyan-400 pb-0.5">
-                    AGENT LOOP
-                  </span>
-                </div>
-
-                {/* Step Cards with Downward Arrows */}
-                <div className="space-y-1.5">
-                  {/* Step 1 */}
-                  <button
-                    type="button"
-                    onClick={scrollToWorkflow}
-                    className="w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all cursor-pointer group shadow-xs bg-[#132238] hover:bg-[#182c49] border border-slate-700/80"
-                  >
-                    <div className="w-9 h-9 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                      1
-                    </div>
-                    <div className="text-cyan-400 font-mono font-bold text-lg shrink-0">
-                      &gt;_
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-mono font-bold text-sm sm:text-base text-white truncate">
-                        agent-loop enter <span className="text-cyan-400">&lt;task&gt;</span>
-                      </div>
-                      <div className="text-xs text-slate-400 mt-0.5">
-                        resume intent + context
-                      </div>
-                    </div>
-                  </button>
-
-                  {/* Arrow */}
-                  <div className="flex justify-center py-1 text-cyan-500">
-                    <ArrowDown className="w-4 h-4 stroke-[2.5]" />
-                  </div>
-
-                  {/* Step 2 */}
-                  <button
-                    type="button"
-                    onClick={scrollToWorkflow}
-                    className="w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all cursor-pointer group shadow-xs bg-[#132238] hover:bg-[#182c49] border border-slate-700/80"
-                  >
-                    <div className="w-9 h-9 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                      2
-                    </div>
-                    <div className="text-cyan-400 font-bold shrink-0">
-                      <ListTodo className="w-5 h-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-mono font-bold text-sm sm:text-base text-white truncate">
-                        follow next_action
-                      </div>
-                      <div className="text-xs text-slate-400 mt-0.5">
-                        command • decision • host work
-                      </div>
-                    </div>
-                  </button>
-
-                  {/* Arrow */}
-                  <div className="flex justify-center py-1 text-cyan-500">
-                    <ArrowDown className="w-4 h-4 stroke-[2.5]" />
-                  </div>
-
-                  {/* Step 3 */}
-                  <button
-                    type="button"
-                    onClick={scrollToWorkflow}
-                    className="w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all cursor-pointer group shadow-xs bg-[#132238] hover:bg-[#182c49] border border-slate-700/80"
-                  >
-                    <div className="w-9 h-9 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                      3
-                    </div>
-                    <div className="text-cyan-400 font-mono font-bold text-base shrink-0">
-                      &lt;/&gt;
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-mono font-bold text-sm sm:text-base text-white truncate">
-                        implement
-                      </div>
-                      <div className="text-xs text-slate-400 mt-0.5">
-                        normal repository tools
-                      </div>
-                    </div>
-                  </button>
-
-                  {/* Arrow */}
-                  <div className="flex justify-center py-1 text-cyan-500">
-                    <ArrowDown className="w-4 h-4 stroke-[2.5]" />
-                  </div>
-
-                  {/* Step 4 */}
-                  <button
-                    type="button"
-                    onClick={scrollToWorkflow}
-                    className="w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all cursor-pointer group shadow-xs bg-[#132238] hover:bg-[#182c49] border border-slate-700/80"
-                  >
-                    <div className="w-9 h-9 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                      4
-                    </div>
-                    <div className="text-cyan-400 font-bold shrink-0">
-                      <CheckCircle2 className="w-5 h-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-mono font-bold text-sm sm:text-base text-white truncate">
-                        agent-loop finish <span className="text-cyan-400">&lt;task&gt;</span>
-                      </div>
-                      <div className="text-xs text-slate-400 mt-0.5">
-                        validate • review • record only what happened • close
-                      </div>
-                    </div>
-                  </button>
-                </div>
-              </div>
-
-              {/* Bottom Callout in Center Column */}
-              <div className="pt-5 mt-5 border-t border-slate-800/90 text-center space-y-1">
-                <div className="text-sm sm:text-base font-bold text-white">
-                  No hidden phase machine in the prompt.
-                </div>
-                <div className="text-sm sm:text-base font-bold text-cyan-400">
-                  The workflow exposes what comes next.
-                </div>
-              </div>
-            </div>
-
-            {/* COLUMN 3: WHY TRY IT? (LIGHT GREEN CARD) */}
-            <div className="lg:col-span-4 bg-[#f0fbf4] border border-emerald-100 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-5 flex items-center gap-2">
-                  Why try it?
-                </h2>
-
-                <div className="space-y-3">
-                  {/* 1. Task survives the chat */}
-                  <div className="bg-[#e2f7ea]/90 border border-emerald-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-emerald-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <Check className="w-5 h-5 stroke-[2.5]" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Task survives the chat</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        Approved intent and progress stay durable.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 2. Less context, better context */}
-                  <div className="bg-[#e2f7ea]/90 border border-emerald-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-emerald-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <Database className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Less context, better context</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        Map + Recall select bounded evidence.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 3. Evidence beats confidence */}
-                  <div className="bg-[#e2f7ea]/90 border border-emerald-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-emerald-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <FileCheck className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Evidence beats confidence</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        Tests, analysis and review stay explicit.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 4. Quiet runs stay quiet */}
-                  <div className="bg-[#e2f7ea]/90 border border-emerald-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-emerald-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <Lightbulb className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Quiet runs stay quiet</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        No fake Finding or outcome prose when nothing happened.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* 5. Bring your own agent */}
-                  <div className="bg-[#e2f7ea]/90 border border-emerald-200/60 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 transition-all hover:bg-emerald-100/90 shadow-2xs">
-                    <div className="w-10 h-10 rounded-full bg-[#16a34a] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <Users className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-slate-900 text-base leading-tight">Bring your own agent</h3>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
-                        Codex, Claude Code, OpenCode and others.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
+            <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+              {[
+                ["Human", "Approves the scope"],
+                ["Contract", "Records the boundary"],
+                ["Coding host", "Works within scope"],
+                ["Validation & review", "Produce evidence"],
+                ["Finish", "Reconciles the run"]
+              ].map(([title, detail]) => (
+                <li key={title} className="rounded-xl bg-white border border-slate-200 p-3">
+                  <span className="block font-bold text-slate-900">{title}</span>
+                  <span className="block text-sm text-slate-600 mt-1">{detail}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">When work remains, follow the returned next action. These checks do not prove all code correct or universally sandbox external hosts.</p>
+          </section>
 
           <CodelightPhilosophy />
 
