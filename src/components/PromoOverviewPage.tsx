@@ -10,7 +10,11 @@ import {
   Play,
   RotateCw,
   Sparkles,
-  Workflow
+  Workflow,
+  Users,
+  FileCheck,
+  ShieldCheck,
+  CheckCircle2
 } from "lucide-react";
 import { AgentLoopMark } from "./AgentLoopLogo";
 import { DeepDiveChapters } from "./DeepDiveChapters";
@@ -195,6 +199,9 @@ export function PromoOverviewPage() {
               <p className="max-w-2xl text-base sm:text-lg text-slate-700 leading-relaxed">
                 Keep your coding agent. Give its work an approved scope, a durable task, and evidence you can inspect.
               </p>
+              <p className="font-handwriting text-[1.8rem] leading-tight font-bold text-blue-800">
+                Same agent. More progress. That sticks.
+              </p>
               <div className="flex flex-wrap items-center gap-4">
                 <a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md" className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-white font-semibold hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
                   Start your first governed task
@@ -228,15 +235,20 @@ export function PromoOverviewPage() {
             </div>
             <ol className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
               {[
-                ["Human", "Approves the scope"],
-                ["Contract", "Records the boundary"],
-                ["Coding host", "Works within scope"],
-                ["Validation & review", "Produce evidence"],
-                ["Finish", "Reconciles the run"]
-              ].map(([title, detail]) => (
-                <li key={title} className="rounded-xl bg-white border border-slate-200 p-3">
-                  <span className="block font-bold text-slate-900">{title}</span>
-                  <span className="block text-sm text-slate-600 mt-1">{detail}</span>
+                { title: "Human", detail: "Approves the scope", icon: Users },
+                { title: "Contract", detail: "Records the boundary", icon: FileCheck },
+                { title: "Coding host", detail: "Works within scope", icon: Code2 },
+                { title: "Validation & review", detail: "Produce evidence", icon: ShieldCheck },
+                { title: "Finish", detail: "Reconciles the run", icon: CheckCircle2 }
+              ].map(({ title, detail, icon: Icon }) => (
+                <li key={title} className="flex items-start gap-3 rounded-xl bg-white border border-slate-200 p-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-bold text-slate-900">{title}</span>
+                    <span className="block text-sm text-slate-600 mt-1">{detail}</span>
+                  </span>
                 </li>
               ))}
             </ol>
