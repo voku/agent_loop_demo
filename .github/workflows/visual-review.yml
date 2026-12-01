@@ -45,7 +45,13 @@ jobs:
               assert.ok(await cta.isVisible(), 'quickstart is not visible');
               await page.screenshot({path: `screenshots/intro-${width}.png`, fullPage: true});
 
-              // Verify keyboard focus and horizontal access to the recorded steps.
+              // Expand the raw table, then verify its keyboard scrolling.
+              const finish = page.getByRole('button', {name: 'Finish', exact: true});
+              await finish.focus();
+              await page.keyboard.press('Enter');
+              assert.equal(await finish.getAttribute('aria-pressed'), 'true');
+              assert.ok(await page.getByText('An unvalidated Finding was refused.', {exact: false}).first().isVisible());
+              await page.getByText('Show the full recorded table').click();
               const table = page.getByRole('region', {name: 'Observed run steps, scroll horizontally'});
               await table.focus();
               assert.equal(await table.evaluate(el => document.activeElement === el), true);
