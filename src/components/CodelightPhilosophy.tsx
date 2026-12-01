@@ -6,19 +6,19 @@ const principles = [
   {
     icon: FileCheck,
     title: "Evidence over confidence",
-    description: "Make claims verifiable, and make uncertainty visible.",
+    description: "Tests, validation receipts and review evidence support claims.",
     mechanism: "Contracts define success; recorded validation and review evidence support claims about the checked state."
   },
   {
     icon: ShieldCheck,
     title: "Autonomy with authority",
-    description: "Let agents act within explicit decision boundaries.",
+    description: "Human-approved Contracts define the boundary for agent work.",
     mechanism: "Approved Contracts bound the work; canonical next actions expose decisions that need human authority."
   },
   {
     icon: RefreshCw,
     title: "Structural learning",
-    description: "Make mistakes recoverable and less likely to recur.",
+    description: "Reviewed guidance can become a test or deterministic check.",
     mechanism: "Resumable task state preserves progress; reviewed findings can become tests, typed APIs or deterministic checks."
   }
 ] as const;
