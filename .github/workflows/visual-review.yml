@@ -58,7 +58,10 @@ jobs:
               // The mobile header must expose an operable path back from the deep dive.
               await page.getByRole('button', {name: 'Deep Dive', exact: true}).focus();
               await page.keyboard.press('Enter');
-              await page.getByRole('heading', {name: /Deep Dive/}).first().waitFor();
+              await page.getByRole('heading', {name: 'Three ideas explain the architecture.'}).waitFor();
+              await page.getByRole('button', {name: /Overview/}).focus();
+              await page.keyboard.press('Enter');
+              await title.waitFor();
               await page.close();
             }
           } finally {
