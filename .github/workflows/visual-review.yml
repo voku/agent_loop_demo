@@ -1,0 +1,77 @@
+name: Responsive UI checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: GITHUB_ACTIONS=false npm run build
+      - name: Install browser test tool outside project
+        run: npm install --prefix "$RUNNER_TEMP/visual-tools" --no-save --no-package-lock playwright@1.56.1
+      - name: Capture screenshots and exercise keyboard navigation
+        run: |
+          python3 -m http.server 4173 --directory dist > /tmp/preview.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { mkdir } from 'node:fs/promises';
+          const { chromium } = await import(`file://${process.env.RUNNER_TEMP}/visual-tools/node_modules/playwright/index.mjs`);
+          const browser = await chromium.launch({headless: true, executablePath: '/usr/bin/google-chrome'});
+          await mkdir('screenshots', {recursive: true});
+          try {
+            for (const width of [320, 375, 390, 768, 1440]) {
+              const page = await browser.newPage({viewport: {width, height: width < 500 ? 800 : 900}, reducedMotion: 'reduce'});
+              await page.goto('http://127.0.0.1:4173/', {waitUntil: 'networkidle'});
+              const title = page.getByRole('heading', {name: 'Same agent. Verifiable work.'});
+              await title.waitFor();
+              const size = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth}));
+              console.log(JSON.stringify({width, ...size}));
+              assert.equal(size.scroll, size.viewport, 'document overflows at ' + width);
+              const cta = page.getByRole('link', {name: 'Start your first governed task'});
+              assert.equal(await cta.getAttribute('href'), 'https://github.com/voku/agent-loop/blob/main/docs/quick-start.md');
+              assert.ok(await cta.isVisible(), 'quickstart is not visible');
+              await page.screenshot({path: `screenshots/intro-${width}.png`, fullPage: true});
+
+              // Verify keyboard focus and horizontal access to the recorded steps.
+              const table = page.getByRole('region', {name: 'Observed run steps, scroll horizontally'});
+              await table.focus();
+              assert.equal(await table.evaluate(el => document.activeElement === el), true);
+              if (width < 768) {
+                await page.keyboard.press('ArrowRight');
+                await page.waitForTimeout(300);
+                assert.ok(await table.evaluate(el => el.scrollLeft) > 0, 'table did not scroll by keyboard');
+              }
+
+              // The mobile header must expose an operable path back from the deep dive.
+              await page.getByRole('button', {name: 'Deep Dive', exact: true}).focus();
+              await page.keyboard.press('Enter');
+              await page.getByRole('heading', {name: 'Three ideas explain the architecture.'}).waitFor();
+              await page.getByRole('button', {name: '← Overview', exact: true}).focus();
+              await page.keyboard.press('Enter');
+              await title.waitFor();
+              await page.close();
+            }
+          } finally {
+            await browser.close();
+          }
+          JS
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: responsive-screenshots
+          path: screenshots/
+          if-no-files-found: warn
