@@ -37,6 +37,7 @@ jobs:
             await page.screenshot({path: `screenshots/intro-${width}.png`, fullPage: true});
             const sizes = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth, heading: document.querySelector('h1')?.innerText}));
             console.log(JSON.stringify({width, ...sizes}));
+            if (sizes.scroll > sizes.viewport) console.log('OVERFLOW', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && getComputedStyle(e).position !== 'fixed').slice(0, 15).map(e => ({tag:e.tagName, class:e.className?.baseVal ?? e.className, text:e.textContent?.trim().slice(0,80), right:e.getBoundingClientRect().right})))));
             if (sizes.scroll > sizes.viewport || !sizes.heading?.includes('Verifiable work')) failed = true;
             await page.close();
           }
