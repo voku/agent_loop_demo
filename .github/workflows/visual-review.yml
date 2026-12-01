@@ -45,6 +45,12 @@ jobs:
               assert.ok(await cta.isVisible(), 'quickstart is not visible');
               await page.screenshot({path: `screenshots/intro-${width}.png`, fullPage: true});
 
+              // Open package guarantees with the keyboard.
+              const packages = page.getByText('Explore package details and guarantees');
+              await packages.focus();
+              await page.keyboard.press('Enter');
+              assert.ok(await page.getByRole('link', {name: /agent-kanban/}).isVisible());
+
               // Expand the raw table, then verify its keyboard scrolling.
               const finish = page.getByRole('button', {name: 'Finish', exact: true});
               await finish.focus();
