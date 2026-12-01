@@ -195,6 +195,9 @@ export function PromoOverviewPage() {
               <p className="max-w-2xl text-base sm:text-lg text-slate-700 leading-relaxed">
                 Keep your coding agent. Give its work an approved scope, a durable task, and evidence you can inspect.
               </p>
+              <p className="font-handwriting text-[1.8rem] leading-tight font-bold text-blue-800">
+                Same agent. More progress. That sticks.
+              </p>
               <div className="flex flex-wrap items-center gap-4">
                 <a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md" className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-white font-semibold hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
                   Start your first governed task
