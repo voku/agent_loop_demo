@@ -123,7 +123,26 @@ export function ToolchainSection() {
         </p>
       </div>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Ownership overview">
+        {[
+          { title: "Human & coding host", detail: "The human makes authority-bearing decisions; the host performs authorized work.", names: "Human · coding host · optional agent-ui" },
+          { title: "Workflow kernel", detail: "Contracts and lifecycle route the next action and reconcile completion.", names: "agent-loop" },
+          { title: "Task & evidence owners", detail: "Board state, working memory and validation records retain task facts.", names: "agent-kanban · agent-session" },
+          { title: "Code & context", detail: "Repository maps, edit plans and bounded context support the work.", names: "agent-map · agent-edit · agent-graph · agent-recall-compiler" },
+          { title: "Learning", detail: "Findings and reviewed guidance can inform a deterministic check when warranted.", names: "agent-learning · agent-skills" },
+        ].map((area) => (
+          <article key={area.title} className="rounded-2xl border border-slate-200 bg-white p-4">
+            <h3 className="font-bold text-slate-950">{area.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-slate-700">{area.detail}</p>
+            <p className="mt-3 text-sm font-medium leading-relaxed text-blue-800">{area.names}</p>
+          </article>
+        ))}
+      </div>
+      <p className="text-sm leading-relaxed text-slate-600">These describe responsibilities, not Composer dependency edges. Some tools are optional, standalone or work alongside the stack.</p>
+
+      <details className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+        <summary className="cursor-pointer rounded-lg font-semibold text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Explore package details and guarantees</summary>
+      <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
         {packages.map((pkg) => {
           const style = groupStyle[pkg.group];
           return (
@@ -152,6 +171,7 @@ export function ToolchainSection() {
           );
         })}
       </ul>
+      </details>
     </section>
   );
 }
