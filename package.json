@@ -15,7 +15,7 @@
     "dotenv": "^18.0.0",
     "express": "^5.0.0",
     "lucide-react": "^1.0.0",
-    "motion": "^14.0.0",
+    "motion": "^15.0.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "recharts": "^3.9.0",
