@@ -1,3 +1,4 @@
+import { DecisionHistoryDemo } from "./DecisionHistoryDemo";
 import React, { useState } from "react";
 import {
   Check,
@@ -506,6 +507,7 @@ export function PromoOverviewPage() {
         </section>
 
         <ObservedRunSection />
+        <DecisionHistoryDemo />
 
         <DocsSection />
 
