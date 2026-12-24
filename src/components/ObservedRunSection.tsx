@@ -93,7 +93,7 @@ export function ObservedRunSection() {
           </div>
           <div className="min-w-0 rounded-xl bg-slate-50 border border-slate-200 p-4" aria-live="polite">
             <h3 className="font-bold text-slate-950">{selected.human ? "Human decision: " : ""}{selected.step}</h3>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-600">Recorded command <span className="normal-case font-normal">(representative; placeholders and … are shortened)</span></p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-600">Recorded command <span className="normal-case font-normal">(representative; 0.23 names, placeholders and … are shortened)</span></p>
             <code className="mt-1 block break-words font-mono text-sm text-blue-800">{selected.command}</code>
             <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <div><dt className="font-semibold text-slate-600">Exit</dt><dd className="font-mono text-slate-950">{selected.exit}</dd></div>
@@ -154,7 +154,7 @@ export function ObservedRunSection() {
         </div>
         <div className="border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 leading-relaxed">
           In this run, exit 1 indicated an incomplete step or refusal; non-zero exits can also signal errors. Observed with released agent-loop 0.20.112,
-          PHP 8.3.6 and Claude Code as the host. Command names are those of agent-loop 0.23; in that release, <code className="font-mono">setup</code> was still <code className="font-mono">init</code>.
+          PHP 8.3.6 and Claude Code as the host. Command names are those of agent-loop 0.23; in the observed 0.20.112 release, <code className="font-mono">setup</code> was still <code className="font-mono">init</code>.
         </div>
       </div>
       </details>
