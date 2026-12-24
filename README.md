@@ -171,7 +171,7 @@ When specialized or recovery workflows are needed (run `vendor/bin/agent-loop he
 | `vendor/bin/agent-loop edit CLASS::METHOD -- '<instruction>'` | Symbol-scoped edit bundle built from map and Recall. |
 | `vendor/bin/agent-loop board <command>` | Inspect and change Git-native task cards (`board help`). |
 | `vendor/bin/agent-loop learn <command>` | Findings, proposals and durable guidance (`learn help`). |
-| `vendor/bin/agent-loop init host-status --format=json` | Host readiness with the next setup action to take. |
+| `vendor/bin/agent-loop setup host-status --format=json` | Host readiness with the next setup action to take. |
 
 ---
 
@@ -211,7 +211,7 @@ Works with the toolchain and on its own:
 
 ```bash
 # Install managed assets for all supported hosts
-vendor/bin/agent-loop init install-assets --agent=all
+vendor/bin/agent-loop setup install-assets --agent=all
 ```
 
 * **Codex** (`AGENTS.md`, `.agent-loop/codex/`)
@@ -238,8 +238,8 @@ composer require --dev voku/agent-loop
 Start the tutorial path used by the landing page:
 
 ```bash
-vendor/bin/agent-loop init scaffold --demo --agent=codex
-vendor/bin/agent-loop init host-status --agent=codex --format=json
+vendor/bin/agent-loop setup scaffold --demo --agent=codex
+vendor/bin/agent-loop setup host-status --agent=codex --format=json
 # Follow the reported setup actions, commit the scaffold, and start a fresh host session.
 vendor/bin/agent-loop enter DEMO-1 --format=json
 ```
