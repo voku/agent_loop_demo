@@ -1,0 +1,174 @@
+name: Architecture drift replay
+
+on:
+  push:
+    branches: [ccr-70f31068-ozrtow]
+    paths:
+      - 'experiments/architecture-drift/**'
+      - '.github/workflows/architecture-drift.yml'
+
+permissions:
+  contents: read
+
+env:
+  X: ${{ github.workspace }}/experiments/architecture-drift
+
+jobs:
+  copies:
+    name: E1 copies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - &php
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, iconv
+          coverage: none
+      - name: Compare slop-scan as shipped and changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir w && cd w
+          for t in shipped changed; do
+            git clone -q https://github.com/voku/slop-scan "$t"
+            git -C "$t" checkout -q cf2a803aabea
+            [ "$t" = changed ] && git -C "$t" apply "$X/slop-scan-clone-cluster.patch"
+            composer install --working-dir="$t" --no-dev --no-interaction --no-progress -q
+          done
+          args=()
+          tree() { git clone -q "https://github.com/voku/$2" "repo-$2" 2>/dev/null || true; mkdir -p "tree-$1"; git -C "repo-$2" archive "$3" src | tar -x -C "tree-$1"; args+=("$1=$PWD/tree-$1"); }
+          tree loop-before-copies agent-loop 3eb74f44f065321d634e3f592cf141fe20139ac7~1
+          tree loop-three-copies agent-loop 3c38e332c8f4ee87466fed67166ecff4af532f53
+          tree loop-before-consolidation agent-loop 23b1230f8784539354d0440825e5e0471dcd2c15~1
+          tree loop-after-consolidation agent-loop 23b1230f8784539354d0440825e5e0471dcd2c15
+          tree loop-main agent-loop 97433d4bcc0d819407f80beee29bda6353183388
+          while read -r r c; do tree "$r" "$r" "$c"; done <<'PINS'
+          agent-map bc2813533206
+          agent-learning b2387aace22f
+          agent-recall-compiler 6e8902359095
+          agent-kanban c15bab19eddd
+          agent-session 5e44bbde41df
+          agent-loop-runner 414d2eeb7958
+          agent-ui 30818ee9a879
+          Arrayy c795e07ecb3d
+          portable-utf8 22093526441a
+          PINS
+          python3 "$X/clones.py" "$PWD/shipped" "$PWD/changed" "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  cycles:
+    name: E2 cycles (${{ matrix.repo }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: agent-loop, ref: 97433d4bcc0d819407f80beee29bda6353183388 }
+          - { repo: agent-map, ref: bc2813533206 }
+          - { repo: agent-learning, ref: b2387aace22f }
+          - { repo: agent-recall-compiler, ref: 6e8902359095 }
+          - { repo: agent-kanban, ref: c15bab19eddd }
+          - { repo: agent-session, ref: 5e44bbde41df }
+          - { repo: agent-loop-runner, ref: 414d2eeb7958 }
+          - { repo: agent-ui, ref: 30818ee9a879 }
+          - { repo: Arrayy, ref: c795e07ecb3d }
+          - { repo: portable-utf8, ref: 22093526441a }
+    steps:
+      - *checkout
+      - *php
+      - name: Walk every merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir w && cd w
+          composer require --no-interaction --no-progress -q nikic/php-parser:5.8.0
+          git clone -q "https://github.com/voku/${{ matrix.repo }}" repo
+          for i in 0 1 2 3; do php -d memory_limit=2G "$X/class-references.php" vendor/autoload.php repo ${{ matrix.ref }} 2000-01-01 $i 4 > refs-$i.jsonl & done
+          wait
+          wc -l refs-*.jsonl | tail -1
+          python3 "$X/cycles.py" repo ${{ matrix.ref }} 5 refs-*.jsonl | sed '1s#^repo#${{ matrix.repo }}#' | tee -a "$GITHUB_STEP_SUMMARY"
+
+  states:
+    name: E3 state table (${{ matrix.source }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [ebd4f98558321472f588e3e0ee77f0a33ae854e8, 32eaf14028fd511375733b8858a432e2d95be503]
+    steps:
+      - *checkout
+      - *php
+      - name: Run the table of ebd4f985 on this source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global user.name replay && git config --global user.email replay@localhost
+          git clone -q https://github.com/voku/agent-loop w && cd w
+          git checkout -q ebd4f98558321472f588e3e0ee77f0a33ae854e8
+          composer install --no-interaction --no-progress --no-scripts -q
+          git rm -rq --cached src && rm -rf src && git checkout -q ${{ matrix.source }} -- src
+          vendor/bin/phpunit --colors=never --log-junit junit.xml tests/LifecycleDecisionMatrixTest.php tests/ExecutionDecisionMatrixTest.php > out.txt 2>&1 || true
+          tail -n 3 out.txt
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as E
+          cases = list(E.parse('junit.xml').iter('testcase'))
+          bad = {k: [c.get('name') for c in cases if c.find(k) is not None] for k in ('failure', 'error')}
+          print(f"source ${{ matrix.source }}: {len(cases)} tests, {len(bad['failure'])} failed assertions, {len(bad['error'])} errors")
+          for n in bad['failure']: print('   failed:', n[:200])
+          PY
+
+  guards:
+    name: E4 redaction guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *php
+      - name: Compare every pair of releases that was current together
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir w && cd w
+          git clone -q https://github.com/voku/agent-learning l
+          git clone -q https://github.com/voku/agent-recall-compiler r
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import subprocess, os
+          run = lambda *a: subprocess.run(a, capture_output=True, text=True).stdout
+          tags = []
+          for d in 'lr':
+              for line in run('git', '-C', d, 'for-each-ref', '--format=%(creatordate:unix) %(creatordate:short) %(refname:short)', 'refs/tags').splitlines():
+                  t, day, tag = line.split(' ', 2); tags.append((int(t), day, d, tag))
+          now, seen, pairs = {}, {}, 0
+          for t, day, d, tag in sorted(tags):
+              blob = run('git', '-C', d, 'rev-parse', '--verify', '-q', f'{tag}:src/RedactionGuard.php').strip()
+              if not blob: continue
+              now[d] = (tag, blob)
+              if len(now) < 2: continue
+              pairs += 1; key = (now['l'][1], now['r'][1])
+              if key in seen: continue
+              for x in 'lr': open(f'{x}.php', 'w').write(run('git', '-C', x, 'cat-file', 'blob', now[x][1]))
+              seen[key] = 1; out = run('php', os.environ['X'] + '/guards.php', 'l.php', 'r.php')
+              print(f"since {day}: agent-learning {now['l'][0]} with agent-recall-compiler {now['r'][0]}: {out}", end='')
+          print(f'{len(tags)} releases, {pairs} pairs, {len(seen)} different pairs of guards')
+          PY
+
+  libraries:
+    name: E5 independent libraries
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *php
+      - name: Run the same calls on old and new versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/voku/Arrayy a
+          git clone -q https://github.com/voku/portable-utf8 p
+          "$X/libraries.sh" "$PWD/a" "$PWD/p" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,45 @@
+diff --git a/src/Fact/FunctionDuplicationFactProvider.php b/src/Fact/FunctionDuplicationFactProvider.php
+index 3c1d757..bb2884a 100644
+--- a/src/Fact/FunctionDuplicationFactProvider.php
++++ b/src/Fact/FunctionDuplicationFactProvider.php
+@@ -48,6 +48,7 @@ final class FunctionDuplicationFactProvider implements FactProvider
+                         'line' => $function['line'],
+                         'name' => $function['name'],
+                         'namespaceName' => $function['namespaceName'] ?? null,
++                        'bodyLines' => substr_count(trim($body), "\n") + 1,
+                     ];
+                 }
+             }
+diff --git a/src/Rule/CloneClusterRule.php b/src/Rule/CloneClusterRule.php
+index 0692aec..9a02962 100644
+--- a/src/Rule/CloneClusterRule.php
++++ b/src/Rule/CloneClusterRule.php
+@@ -18,7 +18,7 @@ final class CloneClusterRule extends BaseRule
+     {
+         $findings = [];
+         foreach ($context->runtime->store->getRepoFact('repo.cloneFunctionBodies') ?? [] as $locations) {
+-            if ($this->sharesNamespace($locations) || $this->sharesParentDirectoryPrefix($locations, 3)) {
++            if (!$this->isLargeCopy($locations) && ($this->sharesNamespace($locations) || $this->sharesParentDirectoryPrefix($locations, 3))) {
+                 continue;
+             }
+ 
+@@ -41,6 +41,19 @@ final class CloneClusterRule extends BaseRule
+         return $findings;
+     }
+ 
++    /**
++     * Neighbours may share a short helper. A long identical body is a copy wherever it is.
++     *
++     * @param list<array{name:string,path:string,line:int,bodyLines?:int}> $locations
++     */
++    private function isLargeCopy(array $locations): bool
++    {
++        $files = count(array_unique(array_column($locations, 'path')));
++        $lines = max(0, ...array_column($locations, 'bodyLines'));
++
++        return ($files >= 3 && $lines >= 10) || ($files >= 2 && $lines >= 20);
++    }
++
+     /** @param list<array{name:string,path:string,line:int,namespaceName?:?string}> $locations */
+     private function sharesNamespace(array $locations): bool
+     {
