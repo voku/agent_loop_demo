@@ -5,6 +5,7 @@ on:
     branches: [ccr-70f31068-ozrtow]
     paths:
       - 'experiments/architecture-drift/**'
+      - '!experiments/architecture-drift/README.md'
       - '.github/workflows/architecture-drift.yml'
 
 permissions:

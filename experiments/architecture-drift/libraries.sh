@@ -3,7 +3,7 @@
 # usage: libraries.sh <Arrayy checkout> <portable-utf8 checkout>
 set -euo pipefail
 at() { git -C "$1" -c advice.detachedHead=false checkout -q --force "$2"; git -C "$1" clean -fdxq; composer install --working-dir="$1" --no-dev --no-interaction --no-progress --ignore-platform-reqs -q; }
-for c in bcaba929272b~1 bcaba929272b 87283f2747cf 41f2c832e2ea~1 41f2c832e2ea 22093526441a; do
+for c in 66202ae b927570 87283f2747cf 41f2c832e2ea~1 41f2c832e2ea 22093526441a; do
   at "$2" "$c"
   printf 'portable-utf8 %-12s opt-out set, mbstring on ISO-8859-1: ' "$c"
   php -d error_reporting=0 -r '

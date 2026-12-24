@@ -51,3 +51,28 @@ two copies needs a test against the other. If not, the copies only cost double w
 **E5.** Reproduction of results from the history of both libraries. It decides nothing.
 
 *Known before:* the outcomes, from a local run.
+
+## Results
+
+First run: [51479570922](https://github.com/voku/agent_loop_demo/actions/runs/51479570922) on `864bc9a6`.
+
+| | Result | By the rule |
+| --- | --- | --- |
+| E1 | slop-scan as shipped does not report the removal family. The changed one does not either. Of the 2 groups it reports in agent-loop before the consolidation, both are still there. | conditions 2 and 3 fail: **the change is not worth proposing** |
+| E2 | 6 alarms, all in agent-loop. 4 are old enough to judge, none was undone. No alarm in the other nine repositories. | **no check** |
+| E3 | `ebd4f985`: 66 of 66 pass. Source of `32eaf140`: 3 failed assertions, 12 errors. | **the table is enough** |
+| E4 | 250 releases, 4 different pairs of guards. One pair (agent-learning 0.27.1 with agent-recall-compiler 0.31.4) answers 8 of 40 values differently. | **one copy needs a test against the other** |
+| E5 | portable-utf8 gave wrong results with the setting until `41f2c832`. Arrayy lost other data in `remove()` until `5eb8ea37`. | decides nothing |
+
+Notes:
+
+- **E1:** the copies differ in type names and messages. After replacing the family name, the method and
+  the property applier do not differ in a single line of 384, and the constant applier differs in 56.
+  A check for identical bodies cannot see that. A search for near copies was already tried and
+  rejected in slop-scan (`docs/experiments/near-copy-drift.md`).
+- **E2:** in the first run the job for agent-recall-compiler got a runner, but none of its steps had
+  started when this was written. Its result here is from the same script run elsewhere.
+- **E4:** agent-learning 0.27.2 followed 5 seconds after agent-recall-compiler 0.31.4. Composer still
+  allows the pair that disagrees.
+- **E5, corrected after the first run:** `bcaba929~1` was a state inside pull request 249, not the
+  version before it. The second run starts at `66202ae`, the `master` before that merge.
