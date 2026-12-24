@@ -13,8 +13,9 @@ type RunStep = {
 // Condensed from the observed EMAIL-1 run in agent-loop docs/quick-start.md
 // (released agent-loop 0.20.112, PHP 8.3.6, Claude Code as the host).
 // Exit codes and returned next_action_kind values are the observed ones.
+// Command names follow agent-loop 0.23, which renamed `init` to `setup`.
 const runSteps: RunStep[] = [
-  { step: "init host-status", command: "vendor/bin/agent-loop init host-status --agent=claude --format=json", exit: 0, kind: "command", note: "Asked for setup sync-policy; the re-check returned none." },
+  { step: "setup host-status", command: "vendor/bin/agent-loop setup host-status --agent=claude --format=json", exit: 0, kind: "command", note: "Asked for setup sync-policy; the re-check returned none." },
   { step: "enter (no Contract)", command: "vendor/bin/agent-loop enter EMAIL-1 --format=json", exit: 1, kind: "command_template", note: "Returned a workflow plan template for the agent to fill from evidence." },
   { step: "workflow plan", command: "vendor/bin/agent-loop workflow plan EMAIL-1 …", exit: 0, kind: "decision_required", note: "Wrote revision 1: two files in scope, vendor/bin/phpunit as validation. Authorized nothing." },
   { step: "workflow approve", command: "vendor/bin/agent-loop workflow approve EMAIL-1 --revision 1 --by <human>", exit: 0, kind: "—", note: "The developer read the approval card and approved. The only human decision in the run.", human: true },
@@ -153,7 +154,7 @@ export function ObservedRunSection() {
         </div>
         <div className="border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 leading-relaxed">
           In this run, exit 1 indicated an incomplete step or refusal; non-zero exits can also signal errors. Observed with released agent-loop 0.20.112,
-          PHP 8.3.6 and Claude Code as the host.
+          PHP 8.3.6 and Claude Code as the host. Command names are those of agent-loop 0.23; in that release, <code className="font-mono">setup</code> was still <code className="font-mono">init</code>.
         </div>
       </div>
       </details>

@@ -30,8 +30,8 @@ export function PromoOverviewPage() {
 
   const terminalCommands = [
     "composer require --dev voku/agent-loop",
-    "vendor/bin/agent-loop init scaffold --demo --agent=codex",
-    "vendor/bin/agent-loop init host-status --agent=codex --format=json",
+    "vendor/bin/agent-loop setup scaffold --demo --agent=codex",
+    "vendor/bin/agent-loop setup host-status --agent=codex --format=json",
     "# Follow setup actions and commit the scaffold before entering the task",
     "# Start a fresh Codex session (or restart if already running)",
     "vendor/bin/agent-loop enter DEMO-1 --format=json"
