@@ -1,0 +1,39 @@
+name: State paths replay
+
+on:
+  push:
+    branches: [ccr-70f31068-ozrtow]
+    paths:
+      - 'experiments/state-paths/*.py'
+      - 'experiments/state-paths/*.php'
+      - '.github/workflows/state-paths.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  state-paths:
+    name: E6 state paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: List later additions of a state path outside ProjectLayout
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/voku/agent-loop w
+          python3 experiments/state-paths/state-paths.py w cb5c5e6c33868c4a382a5f9d86a3b8fff31e0ff4 97433d4bcc0d819407f80beee29bda6353183388 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Move the state folder and read the hook settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C w checkout -q 97433d4bcc0d819407f80beee29bda6353183388
+          composer install -d w --no-dev --no-interaction --no-progress --no-scripts -q
+          php experiments/state-paths/hook-settings.php w | tee -a "$GITHUB_STEP_SUMMARY"

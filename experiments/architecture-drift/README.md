@@ -64,13 +64,17 @@ First run: [51479570922](https://github.com/voku/agent_loop_demo/actions/runs/51
 | E4 | 250 releases, 4 different pairs of guards. One pair (agent-learning 0.27.1 with agent-recall-compiler 0.31.4) answers 8 of 40 values differently. | **one copy needs a test against the other** |
 | E5 | portable-utf8 gave wrong results with the setting until `41f2c832`. Arrayy lost other data in `remove()` until `5eb8ea37`. | decides nothing |
 
+A second run, [51480433294](https://github.com/voku/agent_loop_demo/actions/runs/51480433294) on `01a46dd5`,
+gave the same numbers, with the corrected start version in E5. The sixth question, about paths of the
+state folder, is in [`../state-paths`](../state-paths/README.md).
+
 Notes:
 
 - **E1:** the copies differ in type names and messages. After replacing the family name, the method and
   the property applier do not differ in a single line of 384, and the constant applier differs in 56.
   A check for identical bodies cannot see that. A search for near copies was already tried and
   rejected in slop-scan (`docs/experiments/near-copy-drift.md`).
-- **E2:** in the first run the job for agent-recall-compiler got a runner, but none of its steps had
+- **E2:** in both runs the job for agent-recall-compiler got a runner, but none of its steps had
   started when this was written. Its result here is from the same script run elsewhere.
 - **E4:** agent-learning 0.27.2 followed 5 seconds after agent-recall-compiler 0.31.4. Composer still
   allows the pair that disagrees.
