@@ -66,7 +66,7 @@ First run: [51479570922](https://github.com/voku/agent_loop_demo/actions/runs/51
 
 A second run, [51480433294](https://github.com/voku/agent_loop_demo/actions/runs/51480433294) on `01a46dd5`,
 gave the same numbers, with the corrected start version in E5. The sixth question, about paths of the
-state folder, is in [`../state-paths`](../state-paths/README.md).
+state folder, is in [`../state-paths`](../state-paths/README.md), with its own run and result.
 
 Notes:
 
