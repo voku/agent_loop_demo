@@ -8,7 +8,7 @@
 
 **Keep coding-agent work moving without losing the task, guessing what comes next, or calling something done without evidence.**
 
-`agent-loop` is a local-first PHP workflow kernel for coding agents. It gives agents and developers a shared, checkable way to run tasks: what to do, what may be touched, what evidence proves it, and how lessons learned from one task improve future tasks.
+`agent-loop` is a local-first workflow kernel for coding agents, for projects in [any language](https://github.com/voku/agent-loop#readme). It gives agents and developers a shared, checkable way to run tasks: what to do, what may be touched, what evidence proves it, and how lessons learned from one task improve future tasks.
 
 ---
 
@@ -110,25 +110,6 @@ Keep useful lessons ──► deterministic checks ──► faster, cheaper fut
 
 ---
 
-## Verified Release Highlights (29 November 2026)
-
-This is a dated snapshot of released core functionality, not a second lifecycle specification. See the [0.21.3 tagged changelog](https://github.com/voku/agent-loop/blob/0.21.3/CHANGELOG.md) for the source and the [current changelog](https://github.com/voku/agent-loop/blob/main/CHANGELOG.md) for later changes.
-
-| Tagged version | Verified change | Important boundary |
-| --- | --- | --- |
-| `0.20.112–0.21.2` | Human rejection stops autonomous re-planning; a rejected Contract can be explicitly retired | Re-planning needs a named human decision for the rejected revision and new approval |
-| `0.20.112–0.21.3` | Opt-in focused test scope additions can carry existing approval | Only committed globs and eligible Run lifecycles qualify; no general scope delegation |
-| `0.20.113–0.21.3` | Verify and finish can reuse matching validation evidence | Unknown or changed identity falls back to execution; reused evidence is not a fresh test run |
-| `0.21.3` | Completed Runs remain frozen at their recorded closure | An amendment requires a new approved Contract revision and Run |
-| `0.21.2` | Claude SessionStart and SubagentStart context consumption verified for 2.1.287 | Other versions remain degraded; runtime enforcement is not claimed |
-| `0.21.3` | Complete installed-Composer first-task walkthrough | The documented consumer observation used 0.20.112; follow the actual next action |
-
-The [first governed task guide](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md) documents the observed `EMAIL-1` run in a clean consumer checkout. The earlier [2 November snapshot](https://github.com/voku/agent-loop/blob/0.20.80/CHANGELOG.md) remains historical evidence.
-
-**Evidence is not interchangeable:** reused validation, executed validation, disposable probes, maintained regression tests and independent reviews have different meanings. No cross-version Runner/UI compatibility or universal runtime or token savings are implied by this core release snapshot.
-
----
-
 ## What Agent Loop Does NOT Do
 
 To maintain architectural integrity, `agent-loop` explicitly avoids doing things that belong elsewhere:
@@ -223,32 +204,14 @@ vendor/bin/agent-loop setup install-assets --agent=all
 
 ---
 
-## Requirements & Installation
+## Installation
 
-* **PHP 8.3** or higher
-* **Composer**
-* **Git** repository
+Two ways are recommended, and both keep agent-loop out of the dependencies of your project:
 
-Install as a development dependency:
+* **Production code:** the [standalone distribution](https://github.com/voku/agent-loop/blob/main/docs/standalone.md), one install with its own PHP for all your projects. [agent-workspace](https://voku.github.io/agent-workspace/), a terminal app for Linux, brings it along.
+* **Open source projects, or to change agent-loop itself:** [a folder of its own](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md#in-a-folder-of-its-own), `tools/agent-loop`.
 
-```bash
-composer require --dev voku/agent-loop
-```
-
-Start the tutorial path used by the landing page:
-
-```bash
-vendor/bin/agent-loop setup scaffold --demo --agent=codex
-vendor/bin/agent-loop setup host-status --agent=codex --format=json
-# Follow the reported setup actions, commit the scaffold, and start a fresh host session.
-vendor/bin/agent-loop enter DEMO-1 --format=json
-```
-
-Replace `codex` with the coding host you actually use. Asset projection does not prove runtime consumption. Then follow the returned
-`next_action_kind` and `next_action`; do not insert a separate phase checklist.
-The executable tutorial source of truth is
-[`voku/agent-loop/docs/quick-start.md`](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md),
-which walks one observed run (`EMAIL-1`) from `composer require` to a complete governed Run.
+The [quick start on the page](https://voku.github.io/agent_loop_demo/#quick-start) has the commands for both. [One observed run](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md) (`EMAIL-1`) goes from the install to a finished task.
 
 ---
 
@@ -268,8 +231,11 @@ Visit `http://localhost:3000` to explore:
 * **One observed run**: the `EMAIL-1` walkthrough condensed into a table of steps, exit codes and returned next actions.
 * **Documentation by question**: links into `voku/agent-loop/docs/` (quick start, lifecycle, human authority, agent field guide, non-PHP projects, index).
 * **The toolchain**: every package, what it owns, one guarantee from its README, and a link to it.
-* **Release highlights with sources**: review dated, tagged changes without inferring optional Runner/UI compatibility from the core tag.
+* **Quick start**: the commands for production code and for a folder of its own, for each system.
+* **Supported languages**: what agent-loop knows about the code in each of them.
 * **Evidence Lab**: understand when to discard an implementation probe or promote a verified invariant into a regression test.
+
+The version, the languages, the systems and the coding agents on the page are never typed: `scripts/facts.mjs` reads them from the latest agent-loop release before each build, and the build fails when it does not find them. The page is built again every day.
 
 ---
 

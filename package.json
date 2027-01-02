@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "facts": "node scripts/facts.mjs",
+    "predev": "npm run facts",
+    "prebuild": "npm run facts",
+    "prelint": "npm run facts",
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",

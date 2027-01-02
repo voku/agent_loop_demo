@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The version, the languages and the agents on the page come from the latest agent-loop release.
+  schedule:
+    - cron: '23 4 * * *'
 
 permissions:
   contents: read

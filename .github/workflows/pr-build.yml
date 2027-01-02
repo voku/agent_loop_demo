@@ -74,7 +74,7 @@ jobs:
           page = Entry()
           page.feed(Path('dist/index.html').read_text())
           text = ' '.join(page.main_text)
-          assert 'Agent Loop' in text and 'composer require --dev voku/agent-loop' in text
+          assert 'Agent Loop' in text and 'composer require --dev --working-dir=tools/agent-loop' in text and '{{' not in text
           assert 'https://github.com/voku/agent-loop/blob/main/docs/quick-start.md' in page.main_links
           assert 'https://github.com/voku/agent-loop/blob/main/CHANGELOG.md' in page.main_links
           assert 'https://github.com/voku/agent-loop' in page.main_links

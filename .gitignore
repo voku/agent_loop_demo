@@ -6,3 +6,5 @@ coverage/
 *.log
 .env*
 !.env.example
+# Read from the latest agent-loop release by scripts/facts.mjs
+src/facts.json

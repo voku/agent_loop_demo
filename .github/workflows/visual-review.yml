@@ -40,9 +40,20 @@ jobs:
               const size = await page.evaluate(() => ({scroll: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth}));
               console.log(JSON.stringify({width, ...size}));
               assert.equal(size.scroll, size.viewport, 'document overflows at ' + width);
-              const cta = page.getByRole('link', {name: 'Start your first governed task'});
-              assert.equal(await cta.getAttribute('href'), 'https://github.com/voku/agent-loop/blob/main/docs/quick-start.md');
+              const cta = page.getByRole('link', {name: 'Quick start', exact: true});
+              assert.equal(await cta.getAttribute('href'), '#quick-start');
               assert.ok(await cta.isVisible(), 'quickstart is not visible');
+
+              // The commands follow the kind of project and the system.
+              const commands = page.locator('#quick-start pre');
+              assert.match(await commands.first().innerText(), /platform=linux-x86_64[\s\S]*ln -sf .* ~\/\.local\/bin\/agent-loop/);
+              await page.getByRole('button', {name: 'macOS Apple silicon'}).click();
+              assert.match(await commands.first().innerText(), /platform=macos-aarch64[\s\S]*shasum/);
+              await page.getByRole('button', {name: /^Open source/}).focus();
+              await page.keyboard.press('Enter');
+              assert.match(await commands.first().innerText(), /--working-dir=tools\/agent-loop/);
+              assert.match(await page.locator('#quick-start').innerText(), /tools\/agent-loop\/vendor\/bin\/agent-loop setup scaffold/);
+              assert.ok(await page.getByRole('region', {name: 'Supported languages'}).getByRole('rowheader').count() > 5, 'languages are missing');
               await page.screenshot({path: `screenshots/intro-${width}.png`, fullPage: true});
 
               // Open package guarantees with the keyboard.
