@@ -27,15 +27,22 @@ const [readme, standalone] = await Promise.all([load(`${at}/README.md`), load(`$
 const agents = readme.replace(/\s+/g, " ").match(/around the agent you already use \(([^)]+)\)/)?.[1].split(", ");
 if (!agents || agents.length < 3) throw new Error("The list of coding agents is gone from the README of agent-loop.");
 
+const platforms = table(standalone, /^\| Platform \| Archive \|/).map(([name, archive]) => ({
+  name,
+  id: archive.match(/<version>-(.+)\.tar\.gz/)[1]
+}));
+// A tag is some minutes older than its archives. Until they are there, the build fails and the page stays as it is.
+const sums = await load(`https://github.com/voku/agent-loop/releases/download/${version}/SHA256SUMS`);
+for (const { id } of platforms) {
+  if (!sums.includes(`agent-loop-${version}-${id}.tar.gz`)) throw new Error(`agent-loop ${version} has no archive for ${id} yet.`);
+}
+
 const facts = {
   version,
   date: time.slice(0, 10),
   agents,
   languages: table(readme, /^\| *\| Errors of a checker, on their lines \| Declarations in the map \|/),
-  platforms: table(standalone, /^\| Platform \| Archive \|/).map(([name, archive]) => ({
-    name,
-    id: archive.match(/<version>-(.+)\.tar\.gz/)[1]
-  }))
+  platforms
 };
 await writeFile(new URL("../src/facts.json", import.meta.url), JSON.stringify(facts, null, 2) + "\n");
 console.log(`facts: agent-loop ${version} of ${facts.date}, ${facts.languages.length} rows of languages, ${agents.length} agents`);

@@ -1,5 +1,5 @@
 import { DecisionHistoryDemo } from "./DecisionHistoryDemo";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Terminal,
   Code2,
@@ -25,6 +25,8 @@ import { CODELIGHT_MANIFESTO_URL, CodelightPhilosophy } from "./CodelightPhiloso
 
 export function PromoOverviewPage() {
   const [activeTab, setActiveTab] = useState<"overview" | "deepdive">("overview");
+  // The browser looked for the section of the address before there was one.
+  useEffect(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView(), []);
   const workflowSteps = [
     {
       step: 1,
@@ -182,7 +184,7 @@ export function PromoOverviewPage() {
                 <a href="#languages" className="text-sm font-semibold text-blue-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">Supported languages</a>
                 <a href="#observed-run" className="text-sm font-semibold text-blue-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">Explore a real run</a>
               </div>
-              <p className="text-sm text-slate-600">Runs on your computer · Linux and macOS · any language · <a href={`https://github.com/voku/agent-loop/blob/${facts.version}/CHANGELOG.md`} className="text-blue-700 underline underline-offset-2">What is new in {facts.version}</a></p>
+              <p className="text-sm text-slate-600">Runs on your computer · {facts.platforms.map((platform) => platform.name).join(", ")} · any language · <a href={`https://github.com/voku/agent-loop/blob/${facts.version}/CHANGELOG.md`} className="text-blue-700 underline underline-offset-2">What is new in {facts.version}</a></p>
             </div>
 
             <section aria-labelledby="difference-title" className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5 sm:p-6">

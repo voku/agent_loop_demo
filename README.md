@@ -54,11 +54,11 @@ Most coding-agent setups fail in one of two ways:
 1. They stuff rules into giant prose prompts and hope the model remembers them.
 2. They let the model mark its own homework ("*I ran the tests and everything is green!*").
 
-`agent-loop` replaces both with two simple commands that run inside your project:
+`agent-loop` replaces both with two simple commands that run inside your project (installed [in a folder of its own](#installation), the program is `tools/agent-loop/vendor/bin/agent-loop`):
 
 ```bash
-vendor/bin/agent-loop enter <task-id>
-vendor/bin/agent-loop finish <task-id>
+agent-loop enter <task-id>
+agent-loop finish <task-id>
 ```
 
 ```text
@@ -131,28 +131,28 @@ For 90% of your daily workflow, you or your agent only need these two commands:
 
 ```bash
 # 1. Enter the task: returns the current state and canonical next action
-vendor/bin/agent-loop enter <task-id> --format=json
+agent-loop enter <task-id> --format=json
 
 # 2. Finish the task: reconciles test evidence, git status, and quality gates
-vendor/bin/agent-loop finish <task-id> --format=json
+agent-loop finish <task-id> --format=json
 ```
 
 ### Specialist Front Doors & Diagnostic Commands
 
-When specialized or recovery workflows are needed (run `vendor/bin/agent-loop help` for the full catalog):
+When specialized or recovery workflows are needed (run `agent-loop help` for the full catalog):
 
 | Command | Purpose |
 | :--- | :--- |
-| `vendor/bin/agent-loop quick [TASK-ID] "<goal>" --file=<path>` | Fast path for a bounded surgical change to up to 2 files. |
-| `vendor/bin/agent-loop repair <task-id> [--max-attempts=2]` | Inspect the latest validation failure and project a bounded repair instruction. |
-| `vendor/bin/agent-loop pipeline <status\|stage\|run\|submit> <task-id>` | Drive the stages of a governed Run's execution profile. |
-| `vendor/bin/agent-loop workflow plan <task-id> --by <actor> --file <f> ...` | Propose a Contract revision with mutation scope and validation plan. |
-| `vendor/bin/agent-loop workflow approve <task-id> --revision <n> --by <human>` | Record a human approval of that exact Contract revision. |
-| `vendor/bin/agent-loop workflow status <task-id> --format=json` | Read-only lifecycle state of a task. |
-| `vendor/bin/agent-loop edit CLASS::METHOD -- '<instruction>'` | Symbol-scoped edit bundle built from map and Recall. |
-| `vendor/bin/agent-loop board <command>` | Inspect and change Git-native task cards (`board help`). |
-| `vendor/bin/agent-loop learn <command>` | Findings, proposals and durable guidance (`learn help`). |
-| `vendor/bin/agent-loop setup host-status --format=json` | Host readiness with the next setup action to take. |
+| `agent-loop quick [TASK-ID] "<goal>" --file=<path>` | Fast path for a bounded surgical change to up to 2 files. |
+| `agent-loop repair <task-id> [--max-attempts=2]` | Inspect the latest validation failure and project a bounded repair instruction. |
+| `agent-loop pipeline <status\|stage\|run\|submit> <task-id>` | Drive the stages of a governed Run's execution profile. |
+| `agent-loop workflow plan <task-id> --by <actor> --file <f> ...` | Propose a Contract revision with mutation scope and validation plan. |
+| `agent-loop workflow approve <task-id> --revision <n> --by <human>` | Record a human approval of that exact Contract revision. |
+| `agent-loop workflow status <task-id> --format=json` | Read-only lifecycle state of a task. |
+| `agent-loop edit CLASS::METHOD -- '<instruction>'` | Symbol-scoped edit bundle built from map and Recall. |
+| `agent-loop board <command>` | Inspect and change Git-native task cards (`board help`). |
+| `agent-loop learn <command>` | Findings, proposals and durable guidance (`learn help`). |
+| `agent-loop setup host-status --format=json` | Host readiness with the next setup action to take. |
 
 ---
 
@@ -192,15 +192,10 @@ Works with the toolchain and on its own:
 
 ```bash
 # Install managed assets for all supported hosts
-vendor/bin/agent-loop setup install-assets --agent=all
+agent-loop setup install-assets --agent=all
 ```
 
-* **Codex** (`AGENTS.md`, `.agent-loop/codex/`)
-* **Claude Code** (`CLAUDE.md`, `.claude/skills/`)
-* **OpenCode** (`OPENCODE.md`, `.opencode/`)
-* **GitHub Copilot** (`.github/copilot-instructions.md`)
-* **Gemini CLI** (`GEMINI.md`)
-* **Antigravity** (`.agent/skills/`)
+Codex, Claude Code, OpenCode, GitHub Copilot, Gemini CLI, Antigravity and Cursor. [Which files each one gets](https://github.com/voku/agent-loop/blob/main/docs/reference/agent-assets.md).
 
 ---
 
@@ -208,7 +203,7 @@ vendor/bin/agent-loop setup install-assets --agent=all
 
 Two ways are recommended, and both keep agent-loop out of the dependencies of your project:
 
-* **Production code:** the [standalone distribution](https://github.com/voku/agent-loop/blob/main/docs/standalone.md), one install with its own PHP for all your projects. [agent-workspace](https://voku.github.io/agent-workspace/), a terminal app for Linux, brings it along.
+* **Production code:** the [standalone distribution](https://github.com/voku/agent-loop/blob/main/docs/standalone.md), one install with its own PHP for all your projects. [agent-workspace](https://voku.github.io/agent-workspace/), a terminal app for Linux x86_64, brings it along.
 * **Open source projects, or to change agent-loop itself:** [a folder of its own](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md#in-a-folder-of-its-own), `tools/agent-loop`.
 
 The [quick start on the page](https://voku.github.io/agent_loop_demo/#quick-start) has the commands for both. [One observed run](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md) (`EMAIL-1`) goes from the install to a finished task.
@@ -235,7 +230,7 @@ Visit `http://localhost:3000` to explore:
 * **Supported languages**: what agent-loop knows about the code in each of them.
 * **Evidence Lab**: understand when to discard an implementation probe or promote a verified invariant into a regression test.
 
-The version, the languages, the systems and the coding agents on the page are never typed: `scripts/facts.mjs` reads them from the latest agent-loop release before each build, and the build fails when it does not find them. The page is built again every day.
+The version, the languages, the systems and the coding agents on the page are never typed: `scripts/facts.mjs` reads them from the latest agent-loop release before each build, and the build fails when one is missing or the archives of a release are not there yet. The page is built again every day.
 
 ---
 

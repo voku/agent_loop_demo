@@ -8,10 +8,11 @@ import {defineConfig} from 'vite';
 const facts = () => ({
   name: 'facts-in-html',
   transformIndexHtml(html: string) {
-    const {version, agents, languages} = JSON.parse(readFileSync(path.resolve(__dirname, 'src/facts.json'), 'utf8'));
+    const {version, agents, languages, platforms} = JSON.parse(readFileSync(path.resolve(__dirname, 'src/facts.json'), 'utf8'));
     return html
       .replaceAll('{{version}}', version)
       .replaceAll('{{constraint}}', version.split('.').slice(0, 2).join('.'))
+      .replaceAll('{{platforms}}', platforms.map((platform: {name: string}) => platform.name).join(', '))
       .replaceAll('{{agents}}', agents.join(', '))
       .replaceAll('{{languages}}', languages.slice(0, -1).map((row: string[]) => row[0]).join(', '));
   },

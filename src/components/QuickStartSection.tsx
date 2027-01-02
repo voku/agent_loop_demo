@@ -98,7 +98,8 @@ export function QuickStartSection() {
               </p>
               <CommandBlock label="Only to change agent-loop itself">{"composer reinstall 'voku/agent-*' --prefer-source --working-dir=tools/agent-loop"}</CommandBlock>
               <p className="text-sm leading-relaxed text-slate-700">
-                Commit your changes there before you run it again. <a className={link} href={`${DOCS}quick-start.md#in-a-folder-of-its-own`}>More about this folder</a>
+                To keep a change, commit it on a branch of its own there and push it before you run this again: a commit without a
+                branch is deleted. <a className={link} href={`${DOCS}quick-start.md#in-a-folder-of-its-own`}>More about this folder</a>
               </p>
             </>
           )}
@@ -125,7 +126,7 @@ export function QuickStartSection() {
 
       <p className="mt-8 border-t border-slate-200 pt-6 text-base leading-relaxed text-slate-700">
         <b className="text-slate-950">Do you prefer to see it?</b> <a className={link} href={WORKSPACE_URL}>agent-workspace</a> is a
-        terminal app for Linux with the board, the plan with your decision, the diff and the code in one window. It brings agent-loop along.
+        terminal app for Linux x86_64 with the board, the plan with your decision, the diff and the code in one window. It brings agent-loop along.
       </p>
     </section>
   );

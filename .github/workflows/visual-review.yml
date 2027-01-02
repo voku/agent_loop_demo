@@ -44,6 +44,11 @@ jobs:
               assert.equal(await cta.getAttribute('href'), '#quick-start');
               assert.ok(await cta.isVisible(), 'quickstart is not visible');
 
+              const deep = await browser.newPage({viewport: {width: 1280, height: 800}});
+              await deep.goto('http://127.0.0.1:4173/#languages');
+              await deep.waitForFunction(() => window.scrollY > 500);
+              await deep.close();
+
               // The commands follow the kind of project and the system.
               const commands = page.locator('#quick-start pre');
               assert.match(await commands.first().innerText(), /platform=linux-x86_64[\s\S]*ln -sf .* ~\/\.local\/bin\/agent-loop/);

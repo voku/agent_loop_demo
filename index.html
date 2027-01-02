@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Keep coding-agent work moving: a local tool that holds each task to a plan you approved, your own checks and an independent review. For PHP, TypeScript, Python, Go, Rust, Java and any other language." />
+    <meta name="description" content="Keep coding-agent work moving: a local tool that holds each task to a plan you approved, your own checks and an independent review. For {{languages}} and any other language." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0B0F19" />
     <meta property="og:type" content="website" />
@@ -31,13 +31,13 @@
       <main style="max-width: 48rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.6;">
         <h1>Agent Loop: governance and learning for coding agents</h1>
         <p>Keep your existing coding agent. Agent Loop runs on your computer and keeps the task, the scope you approved, the evidence and useful lessons across sessions.</p>
-        <h2>Quick start</h2>
-        <p>For production code, install the <a href="https://github.com/voku/agent-loop/blob/main/docs/standalone.md">standalone distribution</a> {{version}} for Linux or macOS. It brings its own PHP. For an open source project, or to change Agent Loop itself, use a folder of its own, with PHP 8.3 or newer and Composer:</p>
+        <h2 id="quick-start">Quick start</h2>
+        <p>For production code, install the <a href="https://github.com/voku/agent-loop/blob/main/docs/standalone.md">standalone distribution</a> {{version}} ({{platforms}}). It brings its own PHP. For an open source project, or to change Agent Loop itself, use a folder of its own, with PHP 8.3 or newer and Composer:</p>
         <pre style="white-space: pre-wrap; overflow-wrap: anywhere;"><code>mkdir -p tools/agent-loop
 composer require --dev --working-dir=tools/agent-loop "voku/agent-loop:^{{constraint}}"
 tools/agent-loop/vendor/bin/agent-loop setup scaffold --prefix=SHOP --agent=claude</code></pre>
         <p><a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md">One real task, step by step</a></p>
-        <h2>Languages and coding agents</h2>
+        <h2 id="languages">Languages and coding agents</h2>
         <p>The workflow is the same for every language. It knows the code of {{languages}}, and you can add others. It works with {{agents}}.</p>
         <p><a href="https://github.com/voku/agent-loop">GitHub repository</a> · <a href="https://github.com/voku/agent-loop/blob/main/CHANGELOG.md">Current changelog</a> · <a href="https://voku.github.io/agent-workspace/">agent-workspace, a terminal app with Agent Loop</a></p>
         <h2>The philosophy behind Agent Loop</h2>
