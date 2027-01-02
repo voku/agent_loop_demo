@@ -8,7 +8,7 @@
 
 **Keep coding-agent work moving without losing the task, guessing what comes next, or calling something done without evidence.**
 
-`agent-loop` is a local-first PHP workflow kernel for coding agents. It gives agents and developers a shared, checkable way to run tasks: what to do, what may be touched, what evidence proves it, and how lessons learned from one task improve future tasks.
+`agent-loop` is a local-first workflow kernel for coding agents, for projects in [any language](https://github.com/voku/agent-loop#readme). It gives agents and developers a shared, checkable way to run tasks: what to do, what may be touched, what evidence proves it, and how lessons learned from one task improve future tasks.
 
 ---
 
@@ -54,11 +54,11 @@ Most coding-agent setups fail in one of two ways:
 1. They stuff rules into giant prose prompts and hope the model remembers them.
 2. They let the model mark its own homework ("*I ran the tests and everything is green!*").
 
-`agent-loop` replaces both with two simple commands that run inside your project:
+`agent-loop` replaces both with two simple commands that run inside your project (installed [in a folder of its own](#installation), the program is `tools/agent-loop/vendor/bin/agent-loop`):
 
 ```bash
-vendor/bin/agent-loop enter <task-id>
-vendor/bin/agent-loop finish <task-id>
+agent-loop enter <task-id>
+agent-loop finish <task-id>
 ```
 
 ```text
@@ -110,25 +110,6 @@ Keep useful lessons ──► deterministic checks ──► faster, cheaper fut
 
 ---
 
-## Verified Release Highlights (29 November 2026)
-
-This is a dated snapshot of released core functionality, not a second lifecycle specification. See the [0.21.3 tagged changelog](https://github.com/voku/agent-loop/blob/0.21.3/CHANGELOG.md) for the source and the [current changelog](https://github.com/voku/agent-loop/blob/main/CHANGELOG.md) for later changes.
-
-| Tagged version | Verified change | Important boundary |
-| --- | --- | --- |
-| `0.20.112–0.21.2` | Human rejection stops autonomous re-planning; a rejected Contract can be explicitly retired | Re-planning needs a named human decision for the rejected revision and new approval |
-| `0.20.112–0.21.3` | Opt-in focused test scope additions can carry existing approval | Only committed globs and eligible Run lifecycles qualify; no general scope delegation |
-| `0.20.113–0.21.3` | Verify and finish can reuse matching validation evidence | Unknown or changed identity falls back to execution; reused evidence is not a fresh test run |
-| `0.21.3` | Completed Runs remain frozen at their recorded closure | An amendment requires a new approved Contract revision and Run |
-| `0.21.2` | Claude SessionStart and SubagentStart context consumption verified for 2.1.287 | Other versions remain degraded; runtime enforcement is not claimed |
-| `0.21.3` | Complete installed-Composer first-task walkthrough | The documented consumer observation used 0.20.112; follow the actual next action |
-
-The [first governed task guide](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md) documents the observed `EMAIL-1` run in a clean consumer checkout. The earlier [2 November snapshot](https://github.com/voku/agent-loop/blob/0.20.80/CHANGELOG.md) remains historical evidence.
-
-**Evidence is not interchangeable:** reused validation, executed validation, disposable probes, maintained regression tests and independent reviews have different meanings. No cross-version Runner/UI compatibility or universal runtime or token savings are implied by this core release snapshot.
-
----
-
 ## What Agent Loop Does NOT Do
 
 To maintain architectural integrity, `agent-loop` explicitly avoids doing things that belong elsewhere:
@@ -150,28 +131,28 @@ For 90% of your daily workflow, you or your agent only need these two commands:
 
 ```bash
 # 1. Enter the task: returns the current state and canonical next action
-vendor/bin/agent-loop enter <task-id> --format=json
+agent-loop enter <task-id> --format=json
 
 # 2. Finish the task: reconciles test evidence, git status, and quality gates
-vendor/bin/agent-loop finish <task-id> --format=json
+agent-loop finish <task-id> --format=json
 ```
 
 ### Specialist Front Doors & Diagnostic Commands
 
-When specialized or recovery workflows are needed (run `vendor/bin/agent-loop help` for the full catalog):
+When specialized or recovery workflows are needed (run `agent-loop help` for the full catalog):
 
 | Command | Purpose |
 | :--- | :--- |
-| `vendor/bin/agent-loop quick [TASK-ID] "<goal>" --file=<path>` | Fast path for a bounded surgical change to up to 2 files. |
-| `vendor/bin/agent-loop repair <task-id> [--max-attempts=2]` | Inspect the latest validation failure and project a bounded repair instruction. |
-| `vendor/bin/agent-loop pipeline <status\|stage\|run\|submit> <task-id>` | Drive the stages of a governed Run's execution profile. |
-| `vendor/bin/agent-loop workflow plan <task-id> --by <actor> --file <f> ...` | Propose a Contract revision with mutation scope and validation plan. |
-| `vendor/bin/agent-loop workflow approve <task-id> --revision <n> --by <human>` | Record a human approval of that exact Contract revision. |
-| `vendor/bin/agent-loop workflow status <task-id> --format=json` | Read-only lifecycle state of a task. |
-| `vendor/bin/agent-loop edit CLASS::METHOD -- '<instruction>'` | Symbol-scoped edit bundle built from map and Recall. |
-| `vendor/bin/agent-loop board <command>` | Inspect and change Git-native task cards (`board help`). |
-| `vendor/bin/agent-loop learn <command>` | Findings, proposals and durable guidance (`learn help`). |
-| `vendor/bin/agent-loop setup host-status --format=json` | Host readiness with the next setup action to take. |
+| `agent-loop quick [TASK-ID] "<goal>" --file=<path>` | Fast path for a bounded surgical change to up to 2 files. |
+| `agent-loop repair <task-id> [--max-attempts=2]` | Inspect the latest validation failure and project a bounded repair instruction. |
+| `agent-loop pipeline <status\|stage\|run\|submit> <task-id>` | Drive the stages of a governed Run's execution profile. |
+| `agent-loop workflow plan <task-id> --by <actor> --file <f> ...` | Propose a Contract revision with mutation scope and validation plan. |
+| `agent-loop workflow approve <task-id> --revision <n> --by <human>` | Record a human approval of that exact Contract revision. |
+| `agent-loop workflow status <task-id> --format=json` | Read-only lifecycle state of a task. |
+| `agent-loop edit CLASS::METHOD -- '<instruction>'` | Symbol-scoped edit bundle built from map and Recall. |
+| `agent-loop board <command>` | Inspect and change Git-native task cards (`board help`). |
+| `agent-loop learn <command>` | Findings, proposals and durable guidance (`learn help`). |
+| `agent-loop setup host-status --format=json` | Host readiness with the next setup action to take. |
 
 ---
 
@@ -211,44 +192,21 @@ Works with the toolchain and on its own:
 
 ```bash
 # Install managed assets for all supported hosts
-vendor/bin/agent-loop setup install-assets --agent=all
+agent-loop setup install-assets --agent=all
 ```
 
-* **Codex** (`AGENTS.md`, `.agent-loop/codex/`)
-* **Claude Code** (`CLAUDE.md`, `.claude/skills/`)
-* **OpenCode** (`OPENCODE.md`, `.opencode/`)
-* **GitHub Copilot** (`.github/copilot-instructions.md`)
-* **Gemini CLI** (`GEMINI.md`)
-* **Antigravity** (`.agent/skills/`)
+Codex, Claude Code, OpenCode, GitHub Copilot, Gemini CLI, Antigravity and Cursor. [Which files each one gets](https://github.com/voku/agent-loop/blob/main/docs/reference/agent-assets.md).
 
 ---
 
-## Requirements & Installation
+## Installation
 
-* **PHP 8.3** or higher
-* **Composer**
-* **Git** repository
+Two ways are recommended, and both keep agent-loop out of the dependencies of your project:
 
-Install as a development dependency:
+* **Production code:** the [standalone distribution](https://github.com/voku/agent-loop/blob/main/docs/standalone.md), one install with its own PHP for all your projects. [agent-workspace](https://voku.github.io/agent-workspace/), a terminal app for Linux x86_64, brings it along.
+* **Open source projects, or to change agent-loop itself:** [a folder of its own](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md#in-a-folder-of-its-own), `tools/agent-loop`.
 
-```bash
-composer require --dev voku/agent-loop
-```
-
-Start the tutorial path used by the landing page:
-
-```bash
-vendor/bin/agent-loop setup scaffold --demo --agent=codex
-vendor/bin/agent-loop setup host-status --agent=codex --format=json
-# Follow the reported setup actions, commit the scaffold, and start a fresh host session.
-vendor/bin/agent-loop enter DEMO-1 --format=json
-```
-
-Replace `codex` with the coding host you actually use. Asset projection does not prove runtime consumption. Then follow the returned
-`next_action_kind` and `next_action`; do not insert a separate phase checklist.
-The executable tutorial source of truth is
-[`voku/agent-loop/docs/quick-start.md`](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md),
-which walks one observed run (`EMAIL-1`) from `composer require` to a complete governed Run.
+The [quick start on the page](https://voku.github.io/agent_loop_demo/#quick-start) has the commands for both. [One observed run](https://github.com/voku/agent-loop/blob/main/docs/quick-start.md) (`EMAIL-1`) goes from the install to a finished task.
 
 ---
 
@@ -268,8 +226,11 @@ Visit `http://localhost:3000` to explore:
 * **One observed run**: the `EMAIL-1` walkthrough condensed into a table of steps, exit codes and returned next actions.
 * **Documentation by question**: links into `voku/agent-loop/docs/` (quick start, lifecycle, human authority, agent field guide, non-PHP projects, index).
 * **The toolchain**: every package, what it owns, one guarantee from its README, and a link to it.
-* **Release highlights with sources**: review dated, tagged changes without inferring optional Runner/UI compatibility from the core tag.
+* **Quick start**: the commands for production code and for a folder of its own, for each system.
+* **Supported languages**: what agent-loop knows about the code in each of them.
 * **Evidence Lab**: understand when to discard an implementation probe or promote a verified invariant into a regression test.
+
+The version, the languages, the systems and the coding agents on the page are never typed: `scripts/facts.mjs` reads them from the latest agent-loop release before each build, and the build fails when one is missing or the archives of a release are not there yet. The page is built again every day.
 
 ---
 

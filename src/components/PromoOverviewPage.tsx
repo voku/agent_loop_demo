@@ -1,14 +1,10 @@
 import { DecisionHistoryDemo } from "./DecisionHistoryDemo";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
-  Check,
-  Copy,
   Terminal,
   Code2,
-  Rocket,
   ArrowRight,
   ExternalLink,
-  Play,
   RotateCw,
   Sparkles,
   Workflow,
@@ -22,37 +18,15 @@ import { DeepDiveChapters } from "./DeepDiveChapters";
 import { ObservedRunSection } from "./ObservedRunSection";
 import { ToolchainSection } from "./ToolchainSection";
 import { DocsSection } from "./DocsSection";
+import { QuickStartSection } from "./QuickStartSection";
+import { LanguagesSection } from "./LanguagesSection";
+import facts from "../facts.json";
 import { CODELIGHT_MANIFESTO_URL, CodelightPhilosophy } from "./CodelightPhilosophy";
 
 export function PromoOverviewPage() {
   const [activeTab, setActiveTab] = useState<"overview" | "deepdive">("overview");
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-
-  const terminalCommands = [
-    "composer require --dev voku/agent-loop",
-    "vendor/bin/agent-loop setup scaffold --demo --agent=codex",
-    "vendor/bin/agent-loop setup host-status --agent=codex --format=json",
-    "# Follow setup actions and commit the scaffold before entering the task",
-    "# Start a fresh Codex session (or restart if already running)",
-    "vendor/bin/agent-loop enter DEMO-1 --format=json"
-  ];
-
-  const handleCopyCommand = (cmd: string, idx: number) => {
-    navigator.clipboard.writeText(cmd);
-    setCopiedIndex(idx);
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
-  const handleCopyAll = () => {
-    navigator.clipboard.writeText(terminalCommands.join("\n"));
-    setCopiedIndex(99);
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
-  const scrollToWorkflow = () => {
-    document.getElementById("workflow-walkthrough")?.scrollIntoView({ behavior: "smooth" });
-  };
-
+  // The browser looked for the section of the address before there was one.
+  useEffect(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView(), []);
   const workflowSteps = [
     {
       step: 1,
@@ -155,14 +129,14 @@ export function PromoOverviewPage() {
               onClick={() => {
                 setActiveTab("overview");
                 setTimeout(() => {
-                  const el = document.getElementById("quickstart-cli");
+                  const el = document.getElementById("quick-start");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }, 50);
               }}
-              className="px-2 sm:px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer hidden lg:flex items-center gap-1.5"
+              className="px-2 sm:px-3 py-1.5 text-xs font-mono font-bold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer hidden sm:flex items-center gap-1.5"
             >
               <Terminal className="w-3.5 h-3.5 text-slate-600" />
-              <span>Quickstart</span>
+              <span>Quick start</span>
             </button>
 
             <a
@@ -204,12 +178,13 @@ export function PromoOverviewPage() {
                 Same agent. More progress. That sticks.
               </p>
               <div className="flex flex-wrap items-center gap-4">
-                <a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md" className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-white font-semibold hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
-                  Start your first governed task
+                <a href="#quick-start" className="inline-flex items-center justify-center rounded-lg bg-blue-700 px-5 py-3 text-white font-semibold hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
+                  Quick start
                 </a>
+                <a href="#languages" className="text-sm font-semibold text-blue-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">Supported languages</a>
                 <a href="#observed-run" className="text-sm font-semibold text-blue-700 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">Explore a real run</a>
               </div>
-              <p className="text-sm text-slate-600">Local-first · PHP 8.3+ · Composer · <a href="https://github.com/voku/agent-loop/blob/main/CHANGELOG.md" className="text-blue-700 underline underline-offset-2">Current changelog</a></p>
+              <p className="text-sm text-slate-600">Runs on your computer · {facts.platforms.map((platform) => platform.name).join(", ")} · any language · <a href={`https://github.com/voku/agent-loop/blob/${facts.version}/CHANGELOG.md`} className="text-blue-700 underline underline-offset-2">What is new in {facts.version}</a></p>
             </div>
 
             <section aria-labelledby="difference-title" className="rounded-2xl border border-blue-100 bg-blue-50/60 p-5 sm:p-6">
@@ -228,6 +203,8 @@ export function PromoOverviewPage() {
               </div>
             </section>
           </div>
+
+          <QuickStartSection />
 
           <section aria-labelledby="control-flow-title" className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -256,164 +233,9 @@ export function PromoOverviewPage() {
             <p className="mt-4 text-sm leading-relaxed text-slate-600">When work remains, follow the returned next action. These checks do not prove all code correct or universally sandbox external hosts.</p>
           </section>
 
+          <LanguagesSection />
+
           <CodelightPhilosophy />
-
-          {/* RELEASE NOTES WITH EXPLICIT REVIEW DATE */}
-          <section aria-labelledby="release-highlights" className="bg-[#eef6ff] border border-blue-200/80 rounded-3xl p-5 sm:p-6 shadow-xs">
-            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-              <div className="max-w-2xl">
-                <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-blue-700">
-                  Source-linked release highlights · 29 Nov 2026
-                </div>
-                <h3 id="release-highlights" className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 mt-1">
-                  Reuse evidence, preserve authority, finish once.
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  Checked against the tagged 0.21.3 changelog. This is a dated core snapshot,
-                  not a claim about every host, optional consumer or open pull request.
-                </p>
-              </div>
-              <a
-                href="https://github.com/voku/agent-loop/blob/0.21.3/CHANGELOG.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-2 px-3 py-2 bg-white border border-blue-300 rounded-lg text-xs font-mono font-bold text-blue-800 hover:bg-blue-50 transition-colors"
-              >
-                <span>Read changelog</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
-              <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.21.2 · Validation</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Reuse matching validation evidence</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Verify and finish can reuse an identical eligible pass. Changed or unknown identity executes again.</p>
-              </div>
-              <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.20.112–0.21.2 · Authority</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Rejection really stops work</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">A named human must decide to re-plan or retire a rejected Contract. Ordinary approval is still required for a new revision.</p>
-              </div>
-              <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.21.3 · Lifecycle</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">Completed Runs stay complete</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">Later edits do not reopen a closed Run. An amendment needs a new approved revision and Run.</p>
-              </div>
-              <div className="bg-white border border-blue-200 rounded-2xl p-3.5">
-                <div className="font-mono text-xs font-black text-blue-700">0.21.3 · Consumer onboarding</div>
-                <div className="font-bold text-slate-900 text-sm mt-1">One installed-Composer walkthrough</div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">The guide records an observed 0.20.112 consumer Run. Your actual next_action remains authoritative.</p>
-              </div>
-            </div>
-          </section>
-
-          {/* BOTTOM BANNER: TRY ONE GOVERNED TASK */}
-          <div id="quickstart-cli" className="bg-[#f8fafc] border border-slate-200 rounded-3xl p-5 sm:p-7 lg:p-8 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-6">
-            {/* Left info & Launch button */}
-            <div className="space-y-4 max-w-xl text-left w-full">
-              <div className="flex items-center gap-3">
-                <Rocket className="w-8 h-8 sm:w-10 sm:h-10 text-[#2563eb] shrink-0" />
-                <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-                  Try one governed task
-                </h3>
-              </div>
-              <div className="space-y-1 text-sm sm:text-base text-slate-600 font-normal">
-                <p>No platform migration. No new coding agent.</p>
-                <p>Start in an existing Composer repository.</p>
-                <p className="text-xs">
-                  Synced with{" "}
-                  <a
-                    href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono font-bold text-blue-700 hover:text-blue-900 underline underline-offset-2"
-                  >
-                    agent-loop/docs/quick-start.md
-                  </a>
-                  .
-                </p>
-              </div>
-
-              {/* Fresh session boundary notice */}
-              <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 leading-relaxed font-sans space-y-1">
-                <div className="font-bold font-mono text-amber-950 flex items-center gap-1.5">
-                  <span>Fresh-Session Boundary:</span>
-                </div>
-                <p>
-                  Scaffold project assets and follow the reported setup actions before starting the host session that should consume them. Replace <code className="font-mono bg-white/80 px-1 py-0.5 rounded border border-amber-300 text-amber-900 font-semibold">codex</code> with the coding host you actually use. The scaffold command installs repository assets; start a fresh host session so it can consume them. Projection alone does not prove runtime consumption.
-                </p>
-              </div>
-
-              <div className="pt-1 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={scrollToWorkflow}
-                  className="px-5 py-2.5 bg-[#2563eb] hover:bg-blue-700 text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl flex items-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
-                >
-                  <Play className="w-4 h-4 fill-current" />
-                  <span>See the 4-Step Loop</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Right Terminal Window */}
-            <div className="w-full lg:w-auto lg:min-w-[500px]">
-              <div className="bg-[#0B1528] rounded-2xl p-4 sm:p-5 font-mono text-xs sm:text-sm shadow-xl border border-slate-800 text-slate-100 relative group">
-                {/* Traffic lights */}
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#ef4444]" />
-                    <span className="w-3 h-3 rounded-full bg-[#eab308]" />
-                    <span className="w-3 h-3 rounded-full bg-[#22c55e]" />
-                    <span className="ml-2 text-[10px] text-slate-400 font-mono">bash // quickstart</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyAll}
-                    className="text-[11px] font-mono text-slate-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer transition-colors"
-                    title="Copy all commands"
-                  >
-                    {copiedIndex === 99 ? (
-                      <span className="text-emerald-400 font-bold flex items-center gap-1">
-                        <Check className="w-3.5 h-3.5" /> Copied All
-                      </span>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" /> Copy All
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Command lines */}
-                <div className="space-y-2.5">
-                  {terminalCommands.map((cmd, i) => (
-                    <div
-                      key={cmd}
-                      className="flex items-center justify-between group/cmd hover:bg-slate-800/60 p-1.5 rounded-lg transition-colors"
-                    >
-                      <div className="flex items-center gap-2.5 truncate font-mono">
-                        <span className="text-cyan-400 select-none font-bold">$</span>
-                        <span className="text-slate-100 select-all truncate">{cmd}</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleCopyCommand(cmd, i)}
-                        className="opacity-60 group-hover/cmd:opacity-100 hover:text-cyan-400 p-1 cursor-pointer transition-all ml-2"
-                        title="Copy command"
-                      >
-                        {copiedIndex === i ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        ) : (
-                          <Copy className="w-3.5 h-3.5 text-slate-400" />
-                        )}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
 
           {/* POSTER FOOTER ROW */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100 text-xs text-slate-600">
@@ -436,7 +258,7 @@ export function PromoOverviewPage() {
                 Keep the agent. Add a workflow around it.
               </div>
               <div className="text-slate-500 text-xs">
-                Verified release snapshot: 0.21.3 • 29 Nov 2026
+                Version {facts.version} of {facts.date}
               </div>
             </div>
           </div>
@@ -500,7 +322,7 @@ export function PromoOverviewPage() {
               rel="noopener noreferrer"
               className="px-4 py-2.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-black rounded-xl flex items-center gap-2 transition-colors shrink-0"
             >
-              <span>Real Quick Start</span>
+              <span>One complete example</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -551,7 +373,7 @@ export function PromoOverviewPage() {
         <div className="max-w-[1360px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center gap-2">
             <AgentLoopMark className="w-6 h-3 text-slate-400" idPrefix="promo-footer-mark" />
-            <span>voku/agent-loop • composer require --dev voku/agent-loop</span>
+            <span>voku/agent-loop {facts.version}</span>
           </div>
 
           <div className="flex flex-wrap justify-center sm:justify-end items-center gap-3">

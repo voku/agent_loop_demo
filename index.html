@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Keep coding-agent work moving: a local PHP 8.3+ CLI that holds each task to an approved Contract, deterministic validation and independent review, so done needs evidence." />
+    <meta name="description" content="Keep coding-agent work moving: a local tool that holds each task to a plan you approved, your own checks and an independent review. For {{languages}} and any other language." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0B0F19" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="agent-loop — Deterministic Workflows for Coding Agents" />
-    <meta property="og:description" content="Use explicit Contracts, owner-backed state, bounded context, sparse close-out, and canonical next actions instead of copying an orchestration state machine into prompts." />
+    <meta property="og:description" content="Keep your coding agent. Give its work an approved scope, a durable task, and evidence you can inspect. In any language." />
     <meta property="og:image" content="https://voku.github.io/agent_loop_demo/social-preview.png" />
     <meta property="og:image:alt" content="Agent Loop: Same agent. Verifiable work. Approved scope, evidence and learning." />
     <meta property="og:image:width" content="1200" />
@@ -18,7 +18,7 @@
     <meta name="twitter:image" content="https://voku.github.io/agent_loop_demo/social-preview.png" />
     <meta name="twitter:image:alt" content="Agent Loop: Same agent. Verifiable work. Approved scope, evidence and learning." />
     <meta name="twitter:title" content="agent-loop — Deterministic Workflows for Coding Agents" />
-    <meta name="twitter:description" content="A local-first PHP workflow kernel around your existing coding host." />
+    <meta name="twitter:description" content="Keep your coding agent. Give its work an approved scope, a durable task, and evidence you can inspect. In any language." />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="canonical" href="https://voku.github.io/agent_loop_demo/" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,11 +30,16 @@
     <div id="root">
       <main style="max-width: 48rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.6;">
         <h1>Agent Loop: governance and learning for coding agents</h1>
-        <p>Keep your existing coding agent. Agent Loop is a local-first PHP workflow that preserves task intent, approved scope, verification evidence and useful lessons across sessions.</p>
-        <p>Start in an existing Git project with PHP 8.3 or newer and Composer:</p>
-        <pre style="white-space: pre-wrap; overflow-wrap: anywhere;"><code>composer require --dev voku/agent-loop</code></pre>
-        <p><a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md">Start your first governed task</a></p>
-        <p><a href="https://github.com/voku/agent-loop">GitHub repository</a> · <a href="https://github.com/voku/agent-loop/blob/main/CHANGELOG.md">Current changelog</a></p>
+        <p>Keep your existing coding agent. Agent Loop runs on your computer and keeps the task, the scope you approved, the evidence and useful lessons across sessions.</p>
+        <h2 id="quick-start">Quick start</h2>
+        <p>For production code, install the <a href="https://github.com/voku/agent-loop/blob/main/docs/standalone.md">standalone distribution</a> {{version}} ({{platforms}}). It brings its own PHP. For an open source project, or to change Agent Loop itself, use a folder of its own, with PHP 8.3 or newer and Composer:</p>
+        <pre style="white-space: pre-wrap; overflow-wrap: anywhere;"><code>mkdir -p tools/agent-loop
+composer require --dev --working-dir=tools/agent-loop "voku/agent-loop:^{{constraint}}"
+tools/agent-loop/vendor/bin/agent-loop setup scaffold --prefix=SHOP --agent=claude</code></pre>
+        <p><a href="https://github.com/voku/agent-loop/blob/main/docs/quick-start.md">One real task, step by step</a></p>
+        <h2 id="languages">Languages and coding agents</h2>
+        <p>The workflow is the same for every language. It knows the code of {{languages}}, and you can add others. It works with {{agents}}.</p>
+        <p><a href="https://github.com/voku/agent-loop">GitHub repository</a> · <a href="https://github.com/voku/agent-loop/blob/main/CHANGELOG.md">Current changelog</a> · <a href="https://voku.github.io/agent-workspace/">agent-workspace, a terminal app with Agent Loop</a></p>
         <h2>The philosophy behind Agent Loop</h2>
         <p>Evidence over confidence, autonomy with explicit authority, and structural learning. Read the <a href="https://gist.github.com/voku/40d89d49259eaa598a903fcfeb615b9b">Codelight Manifesto</a> for the engineering principles behind Agent Loop.</p>
         <p>The interactive workflow demonstration requires JavaScript.</p>

@@ -61,7 +61,7 @@ const packages: Package[] = [
   {
     name: "agent-skills",
     owns: "Portable engineering skills for coding agents",
-    guarantee: "20 skills whose metadata and structure CI validates.",
+    guarantee: "Skills whose metadata and structure CI validates.",
     group: "human"
   },
   {
